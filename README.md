@@ -1,4 +1,4 @@
-# MainStreet Prototype
+[MainStreet Prototype](https://daysfullofcoffee.github.io/MainStreet/)
 
 Static HTML prototype for a small-business social network concept. The app is built as separate HTML mockup screens connected through `index.html`, so it can be opened locally or published with GitHub Pages.
 
