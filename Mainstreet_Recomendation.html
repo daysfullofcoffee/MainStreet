@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Growth Partners</title>
+
+<style>
+
+:root{
+  --navy:#16213e;
+  --amber:#d9a441;
+  --cream:#f7f4ee;
+  --white:#ffffff;
+  --gray:#6b7280;
+  --border:#e5e7eb;
+  --green:#0f766e;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:var(--cream);
+  color:#111;
+}
+
+.container{
+  max-width:1400px;
+  margin:auto;
+  padding:32px 20px;
+}
+
+.header{
+  margin-bottom:32px;
+}
+
+.header h1{
+  font-size:42px;
+  color:var(--navy);
+  margin-bottom:10px;
+  line-height:1.1;
+}
+
+.header p{
+  color:var(--gray);
+  font-size:18px;
+}
+
+.top-bar{
+  display:flex;
+  gap:16px;
+  margin-bottom:28px;
+  flex-wrap:wrap;
+}
+
+.search-input,
+.category-filter{
+  padding:16px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  background:white;
+  font-size:16px;
+}
+
+.search-input{
+  flex:1;
+  min-width:260px;
+}
+
+.category-filter{
+  min-width:260px;
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:1fr 320px;
+  gap:28px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:22px;
+}
+
+.card{
+  background:var(--white);
+  border-radius:24px;
+  padding:24px;
+  border:1px solid var(--border);
+  box-shadow:0 10px 30px rgba(0,0,0,0.05);
+  position:relative;
+}
+
+.featured{
+  position:absolute;
+  top:18px;
+  right:18px;
+  background:var(--amber);
+  color:#111;
+  font-size:12px;
+  font-weight:bold;
+  padding:8px 12px;
+  border-radius:999px;
+}
+
+.provider-name{
+  font-size:26px;
+  font-weight:bold;
+  color:var(--navy);
+  margin-bottom:6px;
+}
+
+.company{
+  color:var(--gray);
+  margin-bottom:16px;
+}
+
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.tag{
+  background:#f3f4f6;
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.description{
+  line-height:1.6;
+  color:#333;
+  margin-bottom:18px;
+}
+
+.rating-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.stars{
+  color:#fbbf24;
+  font-size:18px;
+}
+
+.review-count{
+  color:var(--gray);
+  font-size:14px;
+}
+
+.recommended{
+  background:#f9fafb;
+  border-radius:18px;
+  padding:14px;
+  margin-bottom:20px;
+}
+
+.recommended-title{
+  font-size:14px;
+  color:#444;
+  margin-bottom:10px;
+}
+
+.avatar-stack{
+  display:flex;
+}
+
+.avatar{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:var(--navy);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  font-weight:bold;
+  margin-right:-8px;
+  border:3px solid white;
+}
+
+.card-buttons{
+  display:flex;
+  gap:12px;
+}
+
+.btn{
+  flex:1;
+  border:none;
+  padding:14px;
+  border-radius:14px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:15px;
+  transition:0.2s;
+}
+
+.btn:hover{
+  transform:translateY(-1px);
+  opacity:0.95;
+}
+
+.btn-primary{
+  background:var(--navy);
+  color:white;
+}
+
+.btn-secondary{
+  background:var(--amber);
+  color:#111;
+}
+
+.sidebar{
+  background:white;
+  border-radius:24px;
+  padding:24px;
+  border:1px solid var(--border);
+  height:fit-content;
+  position:sticky;
+  top:20px;
+}
+
+.sidebar h2{
+  font-size:28px;
+  margin-bottom:12px;
+  color:var(--navy);
+}
+
+.sidebar p{
+  color:var(--gray);
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+.field{
+  margin-bottom:16px;
+}
+
+.field label{
+  display:block;
+  margin-bottom:8px;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.field input,
+.field select,
+.field textarea{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  font-size:15px;
+}
+
+.field textarea{
+  min-height:120px;
+  resize:vertical;
+}
+
+.submit-btn{
+  width:100%;
+  border:none;
+  background:var(--green);
+  color:white;
+  padding:16px;
+  border-radius:16px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.no-results{
+  display:none;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  color:var(--gray);
+}
+
+@media(max-width:1100px){
+
+  .layout{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    position:static;
+  }
+
+}
+
+@media(max-width:768px){
+
+  .cards{
+    grid-template-columns:1fr;
+  }
+
+  .header h1{
+    font-size:34px;
+  }
+
+  .card-buttons{
+    flex-direction:column;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>Growth Partners — Recommended by real business owners</h1>
+    <p>Peer-reviewed service providers trusted by fellow MainStreet members.</p>
+  </div>
+
+  <div class="top-bar">
+
+    <input
+      type="text"
+      id="searchInput"
+      class="search-input"
+      placeholder="Search providers, specialties, or keywords..."
+    />
+
+    <select id="categoryFilter" class="category-filter">
+      <option value="all">All Categories</option>
+      <option>Accountant/Bookkeeper</option>
+      <option>CPA's</option>
+      <option>Business Lawyer</option>
+      <option>HR Consultant</option>
+      <option>Web Designer</option>
+      <option>Marketing Agency</option>
+      <option>Insurance Broker</option>
+      <option>Commercial Realtor</option>
+      <option>IT Support</option>
+      <option>Payroll Services</option>
+      <option>Business Coach</option>
+    </select>
+
+  </div>
+
+  <div class="layout">
+
+    <div>
+
+      <div class="cards" id="cardsContainer">
+
+        <!-- CARD 1 -->
+        <div class="card" data-category="Accountant/Bookkeeper">
+
+          <div class="featured">Featured</div>
+
+          <div class="provider-name">Sarah Mitchell</div>
+          <div class="company">LedgerLine Accounting</div>
+
+          <div class="meta">
+            <div class="tag">Accountant/Bookkeeper</div>
+            <div class="tag">Nashville, TN</div>
+          </div>
+
+          <div class="description">
+            Specializes in bookkeeping and tax planning for local contractors, retail shops, and service businesses.
+          </div>
+
+          <div class="rating-row">
+            <div class="stars">★★★★★</div>
+            <div class="review-count">4.9 • 38 reviews</div>
+          </div>
+
+          <div class="recommended">
+            <div class="recommended-title">
+              Recommended by 18 MainStreet members
+            </div>
+
+            <div class="avatar-stack">
+              <div class="avatar">JD</div>
+              <div class="avatar">AM</div>
+              <div class="avatar">RC</div>
+              <div class="avatar">LS</div>
+            </div>
+          </div>
+
+          <div class="card-buttons">
+            <button class="btn btn-primary">View Profile</button>
+            <button class="btn btn-secondary">Send Enquiry</button>
+          </div>
+
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="card" data-category="CPA's">
+
+          <div class="provider-name">Jonathan Price</div>
+          <div class="company">Price & Co. CPAs</div>
+
+          <div class="meta">
+            <div class="tag">CPA's</div>
+            <div class="tag">Nashville, TN</div>
+          </div>
+
+          <div class="description">
+            Tax strategy, entity setup, and monthly advisory for small businesses that are ready to grow with cleaner numbers.
+          </div>
+
+          <div class="rating-row">
+            <div class="stars">★★★★★</div>
+            <div class="review-count">4.9 • 31 reviews</div>
+          </div>
+
+          <div class="recommended">
+            <div class="recommended-title">
+              Recommended by 14 MainStreet members
+            </div>
+
+            <div class="avatar-stack">
+              <div class="avatar">ML</div>
+              <div class="avatar">RK</div>
+              <div class="avatar">SC</div>
+            </div>
+          </div>
+
+          <div class="card-buttons">
+            <button class="btn btn-primary">View Profile</button>
+            <button class="btn btn-secondary">Send Enquiry</button>
+          </div>
+
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card" data-category="Business Lawyer">
+
+          <div class="provider-name">Marcus Bennett</div>
+          <div class="company">Bennett Legal Group</div>
+
+          <div class="meta">
+            <div class="tag">Business Lawyer</div>
+            <div class="tag">Austin, TX</div>
+          </div>
+
+          <div class="description">
+            Helps small businesses with contracts, LLC formation, partnerships, and dispute prevention.
+          </div>
+
+          <div class="rating-row">
+            <div class="stars">★★★★★</div>
+            <div class="review-count">4.8 • 24 reviews</div>
+          </div>
+
+          <div class="recommended">
+            <div class="recommended-title">
+              Recommended by 11 MainStreet members
+            </div>
+
+            <div class="avatar-stack">
+              <div class="avatar">TR</div>
+              <div class="avatar">CP</div>
+              <div class="avatar">MH</div>
+            </div>
+          </div>
+
+          <div class="card-buttons">
+            <button class="btn btn-primary">View Profile</button>
+            <button class="btn btn-secondary">Send Enquiry</button>
+          </div>
+
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card" data-category="Marketing Agency">
+
+          <div class="featured">Featured</div>
+
+          <div class="provider-name">Emily Carter</div>
+          <div class="company">NorthPeak Marketing</div>
+
+          <div class="meta">
+            <div class="tag">Marketing Agency</div>
+            <div class="tag">Denver, CO</div>
+          </div>
+
+          <div class="description">
+            Facebook ads, local SEO, and content systems built specifically for growing local businesses.
+          </div>
+
+          <div class="rating-row">
+            <div class="stars">★★★★★</div>
+            <div class="review-count">5.0 • 51 reviews</div>
+          </div>
+
+          <div class="recommended">
+            <div class="recommended-title">
+              Recommended by 29 MainStreet members
+            </div>
+
+            <div class="avatar-stack">
+              <div class="avatar">KL</div>
+              <div class="avatar">JM</div>
+              <div class="avatar">AW</div>
+              <div class="avatar">NB</div>
+            </div>
+          </div>
+
+          <div class="card-buttons">
+            <button class="btn btn-primary">View Profile</button>
+            <button class="btn btn-secondary">Send Enquiry</button>
+          </div>
+
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="card" data-category="Web Designer">
+
+          <div class="provider-name">Olivia Grant</div>
+          <div class="company">BlueOak Web Studio</div>
+
+          <div class="meta">
+            <div class="tag">Web Designer</div>
+            <div class="tag">Charlotte, NC</div>
+          </div>
+
+          <div class="description">
+            Premium websites for home service businesses, contractors, and local professional brands.
+          </div>
+
+          <div class="rating-row">
+            <div class="stars">★★★★☆</div>
+            <div class="review-count">4.7 • 19 reviews</div>
+          </div>
+
+          <div class="recommended">
+            <div class="recommended-title">
+              Recommended by 8 MainStreet members
+            </div>
+
+            <div class="avatar-stack">
+              <div class="avatar">AB</div>
+              <div class="avatar">MF</div>
+              <div class="avatar">CT</div>
+            </div>
+          </div>
+
+          <div class="card-buttons">
+            <button class="btn btn-primary">View Profile</button>
+            <button class="btn btn-secondary">Send Enquiry</button>
+          </div>
+
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="card" data-category="Insurance Broker">
+
+          <div class="provider-name">Daniel Ruiz</div>
+          <div class="company">Summit Risk Advisors</div>
+
+          <div class="meta">
+            <div class="tag">Insurance Broker</div>
+            <div class="tag">Phoenix, AZ</div>
+          </div>
+
+          <div class="description">
+            Commercial insurance solutions for trades, contractors, and small office businesses.
+          </div>
+
+          <div class="rating-row">
+            <div class="stars">★★★★★</div>
+            <div class="review-count">4.9 • 33 reviews</div>
+          </div>
+
+          <div class="recommended">
+            <div class="recommended-title">
+              Recommended by 15 MainStreet members
+            </div>
+
+            <div class="avatar-stack">
+              <div class="avatar">TG</div>
+              <div class="avatar">WS</div>
+              <div class="avatar">LP</div>
+            </div>
+          </div>
+
+          <div class="card-buttons">
+            <button class="btn btn-primary">View Profile</button>
+            <button class="btn btn-secondary">Send Enquiry</button>
+          </div>
+
+        </div>
+
+        <!-- CARD 6 -->
+        <div class="card" data-category="Commercial Realtor">
+
+          <div class="featured">Featured</div>
+
+          <div class="provider-name">Rachel Kim</div>
+          <div class="company">MainStreet Commercial Realty</div>
+
+          <div class="meta">
+            <div class="tag">Commercial Realtor</div>
+            <div class="tag">Tampa, FL</div>
+          </div>
+
+          <div class="description">
+            Helps business owners secure retail, warehouse, and office locations with favorable lease terms.
+          </div>
+
+          <div class="rating-row">
+            <div class="stars">★★★★★</div>
+            <div class="review-count">4.9 • 27 reviews</div>
+          </div>
+
+          <div class="recommended">
+            <div class="recommended-title">
+              Recommended by 13 MainStreet members
+            </div>
+
+            <div class="avatar-stack">
+              <div class="avatar">JW</div>
+              <div class="avatar">RS</div>
+              <div class="avatar">DL</div>
+            </div>
+          </div>
+
+          <div class="card-buttons">
+            <button class="btn btn-primary">View Profile</button>
+            <button class="btn btn-secondary">Send Enquiry</button>
+          </div>
+
+        </div>
+
+        <!-- CARD 7 -->
+        <div class="card" data-category="IT Support">
+
+          <div class="provider-name">Kevin Patel</div>
+          <div class="company">ShieldPoint IT</div>
+
+          <div class="meta">
+            <div class="tag">IT Support</div>
+            <div class="tag">Chicago, IL</div>
+          </div>
+
+          <div class="description">
+            Managed IT, cybersecurity, and cloud support for small and mid-sized businesses.
+          </div>
+
+          <div class="rating-row">
+            <div class="stars">★★★★☆</div>
+            <div class="review-count">4.6 • 21 reviews</div>
+          </div>
+
+          <div class="recommended">
+            <div class="recommended-title">
+              Recommended by 10 MainStreet members
+            </div>
+
+            <div class="avatar-stack">
+              <div class="avatar">JS</div>
+              <div class="avatar">MM</div>
+              <div class="avatar">AR</div>
+            </div>
+          </div>
+
+          <div class="card-buttons">
+            <button class="btn btn-primary">View Profile</button>
+            <button class="btn btn-secondary">Send Enquiry</button>
+          </div>
+
+        </div>
+
+        <!-- CARD 8 -->
+        <div class="card" data-category="Business Coach">
+
+          <div class="provider-name">Heather Collins</div>
+          <div class="company">Elevate Growth Coaching</div>
+
+          <div class="meta">
+            <div class="tag">Business Coach</div>
+            <div class="tag">Atlanta, GA</div>
+          </div>
+
+          <div class="description">
+            Coaches owners on leadership, delegation, operations, and sustainable business growth.
+          </div>
+
+          <div class="rating-row">
+            <div class="stars">★★★★★</div>
+            <div class="review-count">4.9 • 42 reviews</div>
+          </div>
+
+          <div class="recommended">
+            <div class="recommended-title">
+              Recommended by 22 MainStreet members
+            </div>
+
+            <div class="avatar-stack">
+              <div class="avatar">JW</div>
+              <div class="avatar">ND</div>
+              <div class="avatar">PA</div>
+              <div class="avatar">CM</div>
+            </div>
+          </div>
+
+          <div class="card-buttons">
+            <button class="btn btn-primary">View Profile</button>
+            <button class="btn btn-secondary">Send Enquiry</button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="no-results" id="noResults">
+        No providers matched your search.
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+      <h2>Recommend Someone</h2>
+
+      <p>
+        Know a great service provider? Help the MainStreet community by sharing trusted referrals.
+      </p>
+
+      <div class="field">
+        <label>Provider Name</label>
+        <input type="text" placeholder="Jane Smith" />
+      </div>
+
+      <div class="field">
+        <label>Category</label>
+
+        <select>
+          <option>Select Category</option>
+          <option>Accountant/Bookkeeper</option>
+          <option>CPA's</option>
+          <option>Business Lawyer</option>
+          <option>HR Consultant</option>
+          <option>Web Designer</option>
+          <option>Marketing Agency</option>
+          <option>Insurance Broker</option>
+          <option>Commercial Realtor</option>
+          <option>IT Support</option>
+          <option>Payroll Services</option>
+          <option>Business Coach</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Why do you recommend them?</label>
+        <textarea placeholder="Great communication, honest pricing, helped our business grow..."></textarea>
+      </div>
+
+      <button class="submit-btn">
+        Submit Recommendation
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const searchInput =
+  document.getElementById('searchInput');
+
+const categoryFilter =
+  document.getElementById('categoryFilter');
+
+const cards =
+  document.querySelectorAll('.card');
+
+const noResults =
+  document.getElementById('noResults');
+
+function filterCards() {
+
+  const search =
+    searchInput.value.toLowerCase();
+
+  const category =
+    categoryFilter.value;
+
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+
+    const text =
+      card.innerText.toLowerCase();
+
+    const cardCategory =
+      card.dataset.category;
+
+    const matchesSearch =
+      text.includes(search);
+
+    const matchesCategory =
+      category === 'all' ||
+      cardCategory === category;
+
+    if(matchesSearch && matchesCategory){
+
+      card.style.display = 'block';
+      visibleCount++;
+
+    } else {
+
+      card.style.display = 'none';
+
+    }
+
+  });
+
+  noResults.style.display =
+    visibleCount === 0
+      ? 'block'
+      : 'none';
+}
+
+searchInput.addEventListener(
+  'input',
+  filterCards
+);
+
+categoryFilter.addEventListener(
+  'change',
+  filterCards
+);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>MainStreet Messages</title>
+
+<style>
+
+:root{
+  --navy:#16213e;
+  --amber:#d9a441;
+  --cream:#f7f4ee;
+  --white:#ffffff;
+  --gray:#6b7280;
+  --border:#e5e7eb;
+  --light:#f9fafb;
+  --green:#0f766e;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:var(--cream);
+  height:100vh;
+  overflow:hidden;
+}
+
+.app{
+  display:flex;
+  height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  width:360px;
+  background:white;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+}
+
+.sidebar-header{
+  padding:24px;
+  border-bottom:1px solid var(--border);
+}
+
+.sidebar-header h1{
+  font-size:30px;
+  color:var(--navy);
+  margin-bottom:6px;
+}
+
+.sidebar-header p{
+  color:var(--gray);
+}
+
+.conversation-list{
+  overflow-y:auto;
+  flex:1;
+}
+
+.conversation-item{
+  padding:18px 20px;
+  display:flex;
+  gap:14px;
+  cursor:pointer;
+  border-bottom:1px solid #f3f4f6;
+  transition:0.2s;
+  position:relative;
+}
+
+.conversation-item:hover{
+  background:#fafafa;
+}
+
+.conversation-item.unread{
+  border-left:5px solid var(--amber);
+  background:#fffdf7;
+}
+
+.avatar{
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  background:var(--navy);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  font-size:18px;
+  flex-shrink:0;
+}
+
+.conversation-content{
+  flex:1;
+  min-width:0;
+}
+
+.top-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:6px;
+}
+
+.business-name{
+  font-weight:bold;
+  color:#111;
+  font-size:16px;
+  text-decoration:none;
+  display:inline-block;
+}
+
+.business-name:hover{
+  text-decoration:underline;
+}
+
+.time{
+  font-size:12px;
+  color:var(--gray);
+}
+
+.preview{
+  color:var(--gray);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.badges{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.unread-badge{
+  background:var(--amber);
+  color:#111;
+  font-size:12px;
+  font-weight:bold;
+  padding:5px 9px;
+  border-radius:999px;
+}
+
+.referral{
+  background:#eef2ff;
+  color:#3730a3;
+  font-size:12px;
+  padding:5px 9px;
+  border-radius:999px;
+  font-weight:bold;
+}
+
+/* CHAT AREA */
+
+.chat-area{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  background:#f8f5ef;
+}
+
+.chat-header{
+  background:white;
+  border-bottom:1px solid var(--border);
+  padding:20px 24px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.chat-header-info h2{
+  color:var(--navy);
+  font-size:24px;
+  margin-bottom:4px;
+}
+
+.chat-header-info p{
+  color:var(--gray);
+  font-size:14px;
+}
+
+.back-btn{
+  display:none;
+  border:none;
+  background:var(--navy);
+  color:white;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.messages{
+  flex:1;
+  overflow-y:auto;
+  padding:26px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.intro-card{
+  background:#fff8e8;
+  border:1px solid #f4d28a;
+  border-radius:18px;
+  padding:18px;
+  line-height:1.6;
+  color:#444;
+  max-width:700px;
+}
+
+.message{
+  max-width:75%;
+  padding:14px 18px;
+  border-radius:22px;
+  line-height:1.5;
+  font-size:15px;
+  position:relative;
+}
+
+.message.received{
+  background:white;
+  align-self:flex-start;
+  border-bottom-left-radius:6px;
+}
+
+.message.sent{
+  background:var(--navy);
+  color:white;
+  align-self:flex-end;
+  border-bottom-right-radius:6px;
+}
+
+.message-time{
+  font-size:11px;
+  margin-top:8px;
+  opacity:0.7;
+}
+
+.chat-input{
+  padding:20px;
+  background:white;
+  border-top:1px solid var(--border);
+  display:flex;
+  gap:14px;
+}
+
+.chat-input input{
+  flex:1;
+  padding:16px;
+  border-radius:18px;
+  border:1px solid var(--border);
+  font-size:15px;
+}
+
+.send-btn{
+  border:none;
+  background:var(--amber);
+  color:#111;
+  padding:0 24px;
+  border-radius:18px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:15px;
+}
+
+.empty-state{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gray);
+  font-size:20px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+  .sidebar{
+    width:100%;
+  }
+
+  .chat-area{
+    display:none;
+  }
+
+  .app.mobile-chat-open .sidebar{
+    display:none;
+  }
+
+  .app.mobile-chat-open .chat-area{
+    display:flex;
+  }
+
+  .back-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app" id="app">
+
+  <!-- LEFT PANEL -->
+
+  <div class="sidebar">
+
+    <div class="sidebar-header">
+      <h1>MainStreet Messages</h1>
+      <p>Connect with fellow business owners.</p>
+    </div>
+
+    <div class="conversation-list" id="conversationList"></div>
+
+  </div>
+
+  <!-- RIGHT PANEL -->
+
+  <div class="chat-area">
+
+    <div class="chat-header">
+
+      <button class="back-btn" onclick="closeMobileChat()">
+        ←
+      </button>
+
+      <div class="avatar" id="chatAvatar">MS</div>
+
+      <div class="chat-header-info">
+        <h2 id="chatBusiness">Select a conversation</h2>
+        <p id="chatType">Business owner community</p>
+      </div>
+
+    </div>
+
+    <div class="messages" id="messagesContainer">
+
+      <div class="empty-state">
+        Select a conversation to start messaging.
+      </div>
+
+    </div>
+
+    <div class="chat-input">
+      <input
+        type="text"
+        id="messageInput"
+        placeholder="Type your message..."
+      />
+
+      <button class="send-btn" onclick="sendMessage()">
+        Send
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+if(!localStorage.getItem('mainstreetUserName')){
+  localStorage.setItem('mainstreetUserName', 'Jonathan');
+}
+
+const currentUser =
+  localStorage.getItem('mainstreetUserName');
+
+const app =
+  document.getElementById('app');
+
+const conversations = [
+
+  {
+    id:1,
+    business:"Oak & Pine Builders",
+    slug:"oak-pine-builders",
+    initials:"OP",
+    type:"General Contractor",
+    location:"Franklin, TN",
+    referredBy:"Sarah M.",
+    unread:2,
+    time:"9:42 AM",
+    preview:"Do you have a good lumber supplier recommendation?",
+    intro:
+      "Oak & Pine Builders is a General Contractor based in Franklin, TN. Connected through a trusted MainStreet referral.",
+    messages:[
+      {
+        sender:"them",
+        text:"Hey — do you have a good lumber supplier recommendation around Nashville?",
+        time:"9:32 AM"
+      },
+      {
+        sender:"me",
+        text:"We've had good luck with Heritage Building Supply. Better turnaround times than most.",
+        time:"9:35 AM"
+      },
+      {
+        sender:"them",
+        text:"Perfect. That's exactly what I needed.",
+        time:"9:42 AM"
+      }
+    ]
+  },
+
+  {
+    id:2,
+    business:"Bloom Wellness Studio",
+    slug:"bloom-wellness-studio",
+    initials:"BW",
+    type:"Fitness Studio",
+    location:"Austin, TX",
+    referredBy:null,
+    unread:0,
+    time:"Yesterday",
+    preview:"How are you handling front desk hiring?",
+    intro:
+      "Bloom Wellness Studio is a boutique fitness studio in Austin, TX focused on membership growth and wellness events.",
+    messages:[
+      {
+        sender:"them",
+        text:"How are you handling front desk hiring lately?",
+        time:"Yesterday"
+      },
+      {
+        sender:"me",
+        text:"Honestly referrals have been way better than Indeed lately.",
+        time:"Yesterday"
+      },
+      {
+        sender:"them",
+        text:"Same experience here. We may start offering referral bonuses.",
+        time:"Yesterday"
+      }
+    ]
+  },
+
+  {
+    id:3,
+    business:"Copper Cup Café",
+    slug:"copper-cup-cafe",
+    initials:"CC",
+    type:"Coffee Shop",
+    location:"Charlotte, NC",
+    referredBy:"Marcus L.",
+    unread:1,
+    time:"2:14 PM",
+    preview:"Curious what you're charging for catering events",
+    intro:
+      "Copper Cup Café is an independent coffee shop and event catering business located in Charlotte, NC.",
+    messages:[
+      {
+        sender:"them",
+        text:"Curious what you're charging for catering events these days.",
+        time:"1:50 PM"
+      },
+      {
+        sender:"me",
+        text:"We're around $18-22 per head depending on setup and travel.",
+        time:"1:56 PM"
+      },
+      {
+        sender:"them",
+        text:"That's super helpful. We were definitely underpricing ours.",
+        time:"2:14 PM"
+      }
+    ]
+  },
+
+  {
+    id:4,
+    business:"Harbor Creative Co.",
+    slug:"harbor-creative-co",
+    initials:"HC",
+    type:"Marketing Agency",
+    location:"Tampa, FL",
+    referredBy:null,
+    unread:0,
+    time:"Monday",
+    preview:"Planning a local networking event next month",
+    intro:
+      "Harbor Creative Co. is a branding and marketing agency serving local businesses throughout Tampa, FL.",
+    messages:[
+      {
+        sender:"them",
+        text:"We're planning a local networking event next month.",
+        time:"Monday"
+      },
+      {
+        sender:"me",
+        text:"That's awesome. Small business meetups are getting really popular again.",
+        time:"Monday"
+      },
+      {
+        sender:"them",
+        text:"Thinking about bringing in local food vendors too.",
+        time:"Monday"
+      }
+    ]
+  }
+
+];
+
+let activeConversation = null;
+
+const conversationList =
+  document.getElementById('conversationList');
+
+const messagesContainer =
+  document.getElementById('messagesContainer');
+
+function renderConversationList(){
+
+  conversationList.innerHTML = '';
+
+  conversations.forEach(convo => {
+
+    const div = document.createElement('div');
+
+    div.className =
+      `conversation-item ${convo.unread > 0 ? 'unread' : ''}`;
+
+    div.onclick = () => openConversation(convo.id);
+
+    div.innerHTML = `
+
+      <div class="avatar">
+        ${convo.initials}
+      </div>
+
+      <div class="conversation-content">
+
+        <div class="top-row">
+          <a class="business-name" href="profile.html?person=${convo.slug}" onclick="event.stopPropagation()">
+            ${convo.business}
+          </a>
+
+          <div class="time">
+            ${convo.time}
+          </div>
+        </div>
+
+        <div class="preview">
+          ${convo.preview}
+        </div>
+
+        <div class="badges">
+
+          ${convo.unread > 0
+            ? `<div class="unread-badge">${convo.unread}</div>`
+            : ''
+          }
+
+          ${convo.referredBy
+            ? `<div class="referral">
+                Referred by ${convo.referredBy}
+               </div>`
+            : ''
+          }
+
+        </div>
+
+      </div>
+
+    `;
+
+    conversationList.appendChild(div);
+
+  });
+
+}
+
+function openConversation(id){
+
+  activeConversation =
+    conversations.find(c => c.id === id);
+
+  if(!activeConversation) return;
+
+  activeConversation.unread = 0;
+
+  renderConversationList();
+
+  document.getElementById('chatAvatar').innerText =
+    activeConversation.initials;
+
+  document.getElementById('chatBusiness').innerHTML =
+    `<a class="business-name" href="profile.html?person=${activeConversation.slug}">${activeConversation.business}</a>`;
+
+  document.getElementById('chatType').innerText =
+    `${activeConversation.type} • ${activeConversation.location}`;
+
+  renderMessages();
+
+  if(window.innerWidth < 900){
+    app.classList.add('mobile-chat-open');
+  }
+
+}
+
+function renderMessages(){
+
+  messagesContainer.innerHTML = '';
+
+  const intro = document.createElement('div');
+
+  intro.className = 'intro-card';
+
+  intro.innerHTML = `
+    <strong>${activeConversation.business}</strong><br><br>
+    ${activeConversation.intro}
+  `;
+
+  messagesContainer.appendChild(intro);
+
+  activeConversation.messages.forEach(msg => {
+
+    const bubble = document.createElement('div');
+
+    bubble.className =
+      `message ${msg.sender === 'me'
+        ? 'sent'
+        : 'received'
+      }`;
+
+    bubble.innerHTML = `
+      ${msg.text}
+      <div class="message-time">
+        ${msg.time}
+      </div>
+    `;
+
+    messagesContainer.appendChild(bubble);
+
+  });
+
+  messagesContainer.scrollTop =
+    messagesContainer.scrollHeight;
+
+}
+
+function sendMessage(){
+
+  if(!activeConversation) return;
+
+  const input =
+    document.getElementById('messageInput');
+
+  const text =
+    input.value.trim();
+
+  if(!text) return;
+
+  const now = new Date();
+
+  const time =
+    now.toLocaleTimeString([], {
+      hour:'numeric',
+      minute:'2-digit'
+    });
+
+  activeConversation.messages.push({
+    sender:'me',
+    name:currentUser,
+    text:text,
+    time:time
+  });
+
+  activeConversation.preview = text;
+  activeConversation.time = 'Now';
+
+  renderMessages();
+  renderConversationList();
+
+  input.value = '';
+
+}
+
+function closeMobileChat(){
+  app.classList.remove('mobile-chat-open');
+}
+
+document
+  .getElementById('messageInput')
+  .addEventListener('keypress', function(e){
+
+    if(e.key === 'Enter'){
+      sendMessage();
+    }
+
+  });
+
+renderConversationList();
+
+</script>
+
+</body>
+</html>

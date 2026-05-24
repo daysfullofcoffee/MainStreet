@@ -1,0 +1,512 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#F7F3EC;color:#2C2416;min-height:100vh}
+.ms-nav{background:#1C2B3A;padding:0.75rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100}
+.ms-logo{display:flex;align-items:center;gap:8px;flex-shrink:0;text-decoration:none}
+.ms-logo-mark{width:30px;height:30px;background:#D4842A;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-weight:600;color:#fff;font-size:15px}
+.ms-logo-text{font-family:'Lora',serif;font-weight:600;color:#F7F3EC;font-size:17px}
+.ms-search{flex:1;max-width:360px;position:relative}
+.ms-search input{width:100%;padding:0.5rem 0.75rem 0.5rem 2.25rem;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:20px;color:#F7F3EC;font-family:'DM Sans',sans-serif;font-size:14px;outline:none}
+.ms-search input::placeholder{color:rgba(247,243,236,0.45)}
+.ms-search input:focus{background:rgba(255,255,255,0.15);border-color:rgba(212,132,42,0.6)}
+.ms-search-icon{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:rgba(247,243,236,0.45);font-size:14px}
+.ms-nav-right{display:flex;align-items:center;gap:0.75rem;margin-left:auto}
+.ms-notif{width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:rgba(247,243,236,0.6);cursor:pointer;position:relative;font-size:18px}
+.ms-notif-dot{width:7px;height:7px;background:#D4842A;border-radius:50%;position:absolute;top:4px;right:4px;border:1.5px solid #1C2B3A}
+.ms-avatar{width:34px;height:34px;background:#D4842A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;color:#fff;font-size:13px;cursor:pointer;flex-shrink:0}
+.ms-avatar-name{font-size:13px;color:rgba(247,243,236,0.7);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
+.ms-avatar{text-decoration:none}
+.ms-hamburger{display:none;background:none;border:none;color:#F7F3EC;font-size:22px;cursor:pointer;padding:4px}
+
+.ms-layout{display:grid;grid-template-columns:220px 1fr 240px;gap:0;max-width:1100px;margin:0 auto;padding:1.5rem 1rem;gap:1.25rem;align-items:start}
+
+.ms-sidebar{background:#fff;border-radius:12px;border:1px solid #E8E0D4;overflow:hidden;position:sticky;top:70px}
+.ms-sidebar-section{padding:0.75rem 0}
+.ms-sidebar-label{font-size:11px;font-weight:500;color:#A0917F;letter-spacing:0.08em;text-transform:uppercase;padding:0.25rem 1rem 0.5rem}
+.ms-nav-link{display:flex;align-items:center;gap:10px;padding:0.6rem 1rem;font-size:14px;color:#4A3B2C;cursor:pointer;transition:all 0.15s;border-left:3px solid transparent;text-decoration:none}
+.ms-nav-link:hover{background:#F7F3EC;color:#1C2B3A}
+.ms-nav-link.active{background:#FDF3E6;color:#D4842A;border-left-color:#D4842A;font-weight:500}
+.ms-nav-link i{font-size:17px;width:20px;text-align:center}
+.ms-nav-link .badge{margin-left:auto;background:#D4842A;color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;font-weight:500}
+.ms-sidebar-divider{border:none;border-top:1px solid #EDE7DE;margin:0.25rem 0}
+.ms-sidebar-user{padding:0.75rem 1rem;display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+.ms-sidebar-user:hover{background:#F7F3EC}
+.ms-sidebar-user-av{width:36px;height:36px;background:#1C2B3A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:500;flex-shrink:0}
+.ms-sidebar-user-name{font-size:13px;font-weight:500;color:#1C2B3A;line-height:1.3}
+.ms-sidebar-user-biz{font-size:11px;color:#8A7B6B}
+
+.ms-feed{min-width:0}
+
+.ms-post-box{background:#fff;border-radius:12px;border:1px solid #E8E0D4;padding:1.25rem;margin-bottom:1.25rem}
+.ms-post-box-top{display:flex;align-items:center;gap:10px;margin-bottom:1rem}
+.ms-post-av{width:38px;height:38px;background:#D4842A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;color:#fff;font-size:14px;flex-shrink:0}
+.ms-post-input{flex:1;padding:0.6rem 1rem;background:#F7F3EC;border:1.5px solid #E8E0D4;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:14px;color:#2C2416;outline:none;cursor:pointer;transition:all 0.2s}
+.ms-post-input:focus{background:#fff;border-color:#D4842A;cursor:text}
+.ms-category-row{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.9rem}
+.ms-cat-btn{padding:0.35rem 0.85rem;border-radius:20px;border:1.5px solid #D9D1C4;background:transparent;font-family:'DM Sans',sans-serif;font-size:13px;color:#6B5E50;cursor:pointer;transition:all 0.2s;font-weight:400}
+.ms-cat-btn:hover{border-color:#D4842A;color:#D4842A}
+.ms-cat-btn.selected{color:#fff;border-color:transparent;font-weight:500}
+.ms-cat-btn.selected.q{background:#185FA5}
+.ms-cat-btn.selected.w{background:#3B6D11}
+.ms-cat-btn.selected.s{background:#B04030}
+.ms-cat-btn.selected.r{background:#854F0B}
+.ms-cat-btn.selected.h{background:#533AB5}
+.ms-post-textarea{width:100%;padding:0.75rem;border:1.5px solid #E8E0D4;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;color:#2C2416;resize:vertical;min-height:80px;outline:none;background:#F7F3EC;transition:border-color 0.2s;display:none}
+.ms-post-textarea:focus{border-color:#D4842A;background:#fff}
+.ms-post-actions{display:flex;justify-content:space-between;align-items:center;margin-top:0.75rem;display:none}
+.ms-post-submit{padding:0.5rem 1.25rem;background:#D4842A;color:#fff;border:none;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background 0.2s}
+.ms-post-submit:hover{background:#C07520}
+.ms-post-cancel{font-size:13px;color:#8A7B6B;cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif}
+.ms-post-hint{font-size:12px;color:#B0A090}
+
+.ms-filter-bar{display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.ms-filter{padding:0.4rem 1rem;border-radius:20px;border:1.5px solid #D9D1C4;background:#fff;font-family:'DM Sans',sans-serif;font-size:13px;color:#6B5E50;cursor:pointer;transition:all 0.2s}
+.ms-filter:hover{border-color:#1C2B3A;color:#1C2B3A}
+.ms-filter.active{background:#1C2B3A;color:#F7F3EC;border-color:#1C2B3A;font-weight:500}
+
+.ms-post-card{background:#fff;border-radius:12px;border:1px solid #E8E0D4;padding:1.25rem;margin-bottom:1rem;transition:box-shadow 0.2s;animation:fadeIn 0.35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.ms-post-card:hover{border-color:#D9D1C4}
+.ms-post-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:0.85rem}
+.ms-post-av-sm{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;color:#fff;font-size:14px;flex-shrink:0}
+.ms-post-meta{flex:1;min-width:0}
+.ms-post-bizname{font-size:14px;font-weight:500;color:#1C2B3A;line-height:1.3;text-decoration:none;display:inline-block}
+.ms-post-bizname:hover{text-decoration:underline}
+.ms-post-sub{font-size:12px;color:#8A7B6B;line-height:1.4}
+.ms-post-tag{padding:0.2rem 0.6rem;border-radius:10px;font-size:11px;font-weight:500;letter-spacing:0.03em;flex-shrink:0;margin-top:2px}
+.tag-q{background:#E6F1FB;color:#185FA5}
+.tag-w{background:#EAF3DE;color:#3B6D11}
+.tag-s{background:#FCEBEB;color:#A32D2D}
+.tag-r{background:#FAEEDA;color:#854F0B}
+.tag-h{background:#EEEDFE;color:#534AB7}
+.ms-post-text{font-size:14px;color:#2C2416;line-height:1.65;margin-bottom:1rem}
+.ms-post-footer{display:flex;align-items:center;gap:1rem;border-top:1px solid #F0EAE0;padding-top:0.75rem}
+.ms-action-btn{display:flex;align-items:center;gap:5px;background:none;border:none;font-family:'DM Sans',sans-serif;font-size:13px;color:#8A7B6B;cursor:pointer;padding:0.3rem 0.5rem;border-radius:6px;transition:all 0.15s}
+.ms-action-btn:hover{background:#F7F3EC;color:#4A3B2C}
+.ms-action-btn.liked{color:#D4842A}
+.ms-action-btn i{font-size:16px}
+.ms-action-btn.save-btn.saved{color:#185FA5}
+.ms-spacer{margin-left:auto}
+
+.ms-right-sidebar{min-width:0}
+.ms-widget{background:#fff;border-radius:12px;border:1px solid #E8E0D4;padding:1.25rem;margin-bottom:1.25rem}
+.ms-widget-title{font-family:'Lora',serif;font-size:15px;font-weight:600;color:#1C2B3A;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between}
+.ms-widget-title span,.ms-widget-title a{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:400;color:#D4842A;cursor:pointer;text-decoration:none}
+.ms-widget-title a:hover{text-decoration:underline}
+.ms-nearby-card{display:flex;align-items:flex-start;gap:10px;padding:0.75rem 0;border-bottom:1px solid #F0EAE0}
+.ms-nearby-card:last-child{border-bottom:none;padding-bottom:0}
+.ms-nearby-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;color:#fff;font-size:13px;flex-shrink:0}
+.ms-nearby-info{flex:1;min-width:0}
+.ms-nearby-name{font-size:13px;font-weight:500;color:#1C2B3A;line-height:1.3;text-decoration:none;display:inline-block}
+.ms-nearby-name:hover{text-decoration:underline}
+.ms-nearby-sub{font-size:11px;color:#8A7B6B;line-height:1.4}
+.ms-connect-btn{padding:0.25rem 0.65rem;border:1.5px solid #D9D1C4;border-radius:12px;background:transparent;font-family:'DM Sans',sans-serif;font-size:12px;color:#4A3B2C;cursor:pointer;transition:all 0.2s;flex-shrink:0;margin-top:2px}
+.ms-connect-btn:hover{border-color:#D4842A;color:#D4842A}
+.ms-connect-btn.connected{border-color:#3B6D11;color:#3B6D11;background:#EAF3DE}
+
+.ms-trending{margin-top:0.5rem}
+.ms-trend-item{display:flex;align-items:center;gap:8px;padding:0.4rem 0;border-bottom:1px solid #F0EAE0;cursor:pointer}
+.ms-trend-item:last-child{border-bottom:none}
+.ms-trend-tag{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.ms-trend-text{font-size:13px;color:#4A3B2C;line-height:1.3}
+.ms-trend-count{font-size:11px;color:#A0917F;margin-left:auto}
+.ms-saved-empty{font-size:13px;color:#8A7B6B;line-height:1.5}
+.ms-saved-item{display:block;text-decoration:none;border-bottom:1px solid #F0EAE0;padding:0.65rem 0;color:inherit;cursor:pointer}
+.ms-saved-item:last-child{border-bottom:none;padding-bottom:0}
+.ms-saved-title{font-size:13px;font-weight:500;color:#1C2B3A;line-height:1.35;margin-bottom:0.2rem}
+.ms-saved-meta{font-size:11px;color:#8A7B6B}
+
+.ms-mobile-overlay{display:none;position:fixed;inset:0;background:rgba(28,43,58,0.45);z-index:200}
+.ms-mobile-drawer{position:fixed;left:0;top:0;bottom:0;width:260px;background:#fff;z-index:201;transform:translateX(-100%);transition:transform 0.3s ease;overflow-y:auto}
+.ms-mobile-drawer.open{transform:translateX(0)}
+.ms-drawer-head{background:#1C2B3A;padding:1rem;display:flex;align-items:center;justify-content:space-between}
+.ms-drawer-close{background:none;border:none;color:#F7F3EC;font-size:20px;cursor:pointer}
+
+@media(max-width:900px){
+  .ms-layout{grid-template-columns:1fr;padding:1rem 0.75rem}
+  .ms-sidebar{display:none}
+  .ms-right-sidebar{order:3}
+  .ms-hamburger{display:flex}
+  .ms-avatar-name{display:none}
+  .ms-search{max-width:220px}
+}
+@media(max-width:600px){
+  .ms-search{max-width:150px}
+  .ms-category-row{gap:0.35rem}
+  .ms-cat-btn{font-size:12px;padding:0.28rem 0.65rem}
+}
+</style>
+
+<div id="app">
+<nav class="ms-nav">
+  <button class="ms-hamburger" onclick="openDrawer()" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
+  <a class="ms-logo" href="#">
+    <div class="ms-logo-mark">M</div>
+    <span class="ms-logo-text">MainStreet</span>
+  </a>
+  <div class="ms-search">
+    <span class="ms-search-icon"><i class="ti ti-search"></i></span>
+    <input type="text" placeholder="Search posts, people..." />
+  </div>
+  <div class="ms-nav-right">
+    <div class="ms-notif"><i class="ti ti-bell"></i><span class="ms-notif-dot"></span></div>
+    <a class="ms-avatar-name" id="nav-bizname" href="profile.html?profile=me">Your Business</a>
+    <a class="ms-avatar" id="nav-avatar" href="profile.html?profile=me">?</a>
+  </div>
+</nav>
+
+<div class="ms-mobile-overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="ms-mobile-drawer" id="drawer">
+  <div class="ms-drawer-head">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="ms-logo-mark" style="width:26px;height:26px;font-size:13px">M</div>
+      <span style="font-family:'Lora',serif;color:#F7F3EC;font-size:16px;font-weight:600">MainStreet</span>
+    </div>
+    <button class="ms-drawer-close" onclick="closeDrawer()"><i class="ti ti-x"></i></button>
+  </div>
+  <div style="padding:0.5rem 0" id="drawer-links"></div>
+</div>
+
+<div class="ms-layout">
+  <aside class="ms-sidebar">
+    <a class="ms-sidebar-user" href="profile.html?profile=me">
+      <div class="ms-sidebar-user-av" id="sidebar-av">?</div>
+      <div>
+        <div class="ms-sidebar-user-name" id="sidebar-name">Welcome</div>
+        <div class="ms-sidebar-user-biz" id="sidebar-biz">Your business</div>
+      </div>
+    </a>
+    <hr class="ms-sidebar-divider">
+    <div class="ms-sidebar-section" id="sidebar-links"></div>
+    <hr class="ms-sidebar-divider">
+    <div style="padding:0.75rem 1rem">
+      <div style="font-size:11px;color:#A0917F;letter-spacing:0.06em;text-transform:uppercase;font-weight:500;margin-bottom:0.5rem">Your plan</div>
+      <div style="font-size:13px;color:#4A3B2C;margin-bottom:0.5rem">Free member</div>
+      <div style="padding:0.4rem 0.75rem;background:#FDF3E6;border:1.5px solid #EBC98A;border-radius:6px;font-size:12px;color:#854F0B;text-align:center;cursor:pointer">Upgrade to Pro →</div>
+    </div>
+  </aside>
+
+  <main class="ms-feed">
+    <div class="ms-post-box">
+      <div class="ms-post-box-top">
+        <div class="ms-post-av" id="post-av">?</div>
+        <input class="ms-post-input" id="post-trigger" type="text" placeholder="Share something with your MainStreet community..." onfocus="expandPost()" readonly />
+      </div>
+      <div id="post-expanded" style="display:none">
+        <div style="font-size:12px;color:#8A7B6B;margin-bottom:0.5rem;font-weight:500">Pick a category <span style="color:#B04030">*</span></div>
+        <div class="ms-category-row">
+          <button class="ms-cat-btn q" onclick="selectCat(this,'Question','q')">❓ Question</button>
+          <button class="ms-cat-btn w" onclick="selectCat(this,'Win','w')">🏆 Win</button>
+          <button class="ms-cat-btn s" onclick="selectCat(this,'Struggle','s')">😓 Struggle</button>
+          <button class="ms-cat-btn r" onclick="selectCat(this,'Resource','r')">📌 Resource</button>
+          <button class="ms-cat-btn h" onclick="selectCat(this,'Hiring','h')">👋 Hiring</button>
+        </div>
+        <textarea class="ms-post-textarea" id="post-text" placeholder="What's on your mind?..." maxlength="600"></textarea>
+        <div class="ms-post-actions" id="post-actions">
+          <span class="ms-post-hint" id="cat-hint" style="color:#B04030;font-size:12px"></span>
+          <button class="ms-post-cancel" onclick="collapsePost()">Cancel</button>
+          <button class="ms-post-submit" onclick="submitPost()">Post to MainStreet</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ms-filter-bar" id="filter-bar"></div>
+    <div id="feed"></div>
+  </main>
+
+  <aside class="ms-right-sidebar">
+    <div class="ms-widget">
+      <div class="ms-widget-title">People near you <a href="mainstreet_circle.html">See all ↗</a></div>
+      <div id="nearby-list"></div>
+    </div>
+    <div class="ms-widget">
+      <div class="ms-widget-title">Saved Posts</div>
+      <div id="saved-posts"></div>
+    </div>
+    <div class="ms-widget">
+      <div class="ms-widget-title">Trending topics</div>
+      <div class="ms-trending" id="trending-list"></div>
+    </div>
+    <div class="ms-widget" style="background:#1C2B3A;border-color:#1C2B3A">
+      <div style="font-family:'Lora',serif;font-size:15px;font-weight:600;color:#F7F3EC;margin-bottom:0.5rem">Invite a fellow owner</div>
+      <p style="font-size:13px;color:rgba(247,243,236,0.65);line-height:1.6;margin-bottom:0.9rem">Know someone who could use this community? They'll thank you.</p>
+      <div style="padding:0.45rem 1rem;background:#D4842A;color:#fff;border-radius:20px;font-size:13px;font-weight:500;text-align:center;cursor:pointer">Share your invite link</div>
+    </div>
+  </aside>
+</div>
+</div>
+
+<script>
+const NAV_LINKS = [
+  {icon:'ti-layout-dashboard',label:'Feed',active:true,href:'mainstreet_feed.html'},
+  {icon:'ti-map-pin',label:'Local Circle',badge:null,href:'mainstreet_circle.html'},
+  {icon:'ti-book',label:'Growth Partners',badge:null,href:'Mainstreet_Recomendation.html'},
+  {icon:'ti-message',label:'Messages',badge:'2',href:'Mainstreet_messaging Page.html'},
+];
+
+const NEARBY = [
+  {init:'RK',col:'#185FA5',slug:'ray-kim',name:'Ray Kim',biz:'Ray\'s Auto Shop',type:'Contractor / Trades',loc:'0.3 mi away'},
+  {init:'ML',col:'#3B6D11',slug:'maria-lopez',name:'Maria Lopez',biz:'Lola\'s Kitchen',type:'Restaurant',loc:'0.6 mi away'},
+  {init:'SC',col:'#854F0B',slug:'sarah-chen',name:'Sarah Chen',biz:'Bloom Studio',type:'Salon / Beauty',loc:'1.1 mi away'},
+  {init:'DW',col:'#533AB5',slug:'derek-walsh',name:'Derek Walsh',biz:'Walsh Marketing',type:'Marketing / Agency',loc:'1.4 mi away'},
+];
+
+const TRENDING = [
+  {icon:'❓',tag:'Pricing questions',count:'24 this week'},
+  {icon:'👋',tag:'Now hiring',count:'11 posts'},
+  {icon:'🏆',tag:'Revenue wins',count:'8 posts'},
+  {icon:'📌',tag:'Bookkeeping tips',count:'6 posts'},
+];
+
+const SEED_POSTS = [
+  {owner:'Maria Lopez',slug:'maria-lopez',biz:'Lola\'s Kitchen',type:'Restaurant',loc:'Nashville, TN',time:'12 min ago',cat:'Win',catKey:'w',col:'#3B6D11',init:'ML',av:'#3B6D11',text:'Just hit our first $50k revenue month. 🎉 Didn\'t think it was possible after last winter nearly broke us. We switched to a fixed weekly menu and it completely changed our margins. Anyone else find that less choice = more profit?',likes:34,comments:11,saved:false,liked:false},
+  {owner:'Priya Joshi',slug:'priya-joshi',biz:'Peak Performance Gym',type:'Gym / Fitness',loc:'Franklin, TN',time:'41 min ago',cat:'Struggle',catKey:'s',col:'#A32D2D',init:'PJ',av:'#533AB5',text:'Lost 4 members this week because we raised rates by $10/month. I knew it was coming but it still stings. We haven\'t raised prices in 3 years and it was overdue. How do you communicate price increases without people feeling betrayed?',likes:21,comments:17,saved:false,liked:false},
+  {owner:'Derek Walsh',slug:'derek-walsh',biz:'Walsh Marketing Co.',type:'Marketing / Agency',loc:'Brentwood, TN',time:'2 hr ago',cat:'Resource',catKey:'r',col:'#854F0B',init:'DW',av:'#854F0B',text:'Found a gem: Wave accounting is completely free for invoicing and basic bookkeeping. Was paying $30/month for something that did the same thing. If you\'re under $500k revenue there\'s genuinely no reason to pay for accounting software yet. Link in comments.',likes:58,comments:23,saved:true,liked:false},
+  {owner:'Ray Kim',slug:'ray-kim',biz:'Ray\'s Auto Shop',type:'Contractor / Trades',loc:'Nashville, TN',time:'3 hr ago',cat:'Question',catKey:'q',col:'#185FA5',init:'RK',av:'#185FA5',text:'How are other contractors handling the insurance situation right now? My general liability just went up 40% at renewal. I\'ve had zero claims in 6 years. Feels like I\'m being punished for being careful. Is anyone shopping around or is this just where prices are?',likes:14,comments:29,saved:false,liked:false},
+  {owner:'Sarah Chen',slug:'sarah-chen',biz:'Bloom Studio',type:'Salon / Beauty',loc:'Nashville, TN',time:'5 hr ago',cat:'Hiring',catKey:'h',col:'#534AB7',init:'SC',av:'#854F0B',text:'Looking for a licensed cosmetologist to join Bloom Studio as a booth renter. We\'re a 6-chair salon in East Nashville, great clientele, flexible hours. If you know someone transitioning out of a corporate salon situation, send them our way. DM me here.',likes:9,comments:6,saved:false,liked:false},
+  {owner:'Chris Carter',slug:'chris-carter',biz:'Cornerstone Consulting',type:'Consultant',loc:'Brentwood, TN',time:'Yesterday',cat:'Win',catKey:'w',col:'#3B6D11',init:'CC',av:'#1C2B3A',text:'Landed my biggest retainer client yet — a $4k/month contract that covers my base costs entirely. Took 2.5 years to get here. For anyone grinding through year 1 or 2: it compounds. The early clients who barely pay you are teaching you what not to do. Keep going.',likes:87,comments:31,saved:false,liked:false},
+];
+
+const FILTERS = ['All','Questions','Wins','Struggles','Resources'];
+const CAT_MAP = {All:null,Questions:'q',Wins:'w',Struggles:'s',Resources:'r'};
+
+let posts = JSON.parse(JSON.stringify(SEED_POSTS));
+let activeFilter = 'All';
+let selectedCat = null;
+let selectedCatKey = null;
+let user = {init:'?',name:'You',biz:'Your Business'};
+
+function init() {
+  try {
+    const raw = localStorage.getItem('ms_user');
+    if (raw) {
+      const d = JSON.parse(raw);
+      const parts = (d.fullname||'').trim().split(' ');
+      user.init = ((parts[0]||'')[0]||(d.bizname||'?')[0]).toUpperCase();
+      user.name = d.fullname || d.bizname || 'You';
+      user.biz = d.bizname || 'Your Business';
+      user.type = d.biztype || '';
+      user.city = d.city || '';
+      user.state = d.state || '';
+    }
+  } catch(e){}
+  document.getElementById('nav-avatar').textContent = user.init;
+  document.getElementById('nav-bizname').textContent = user.biz;
+  document.getElementById('post-av').textContent = user.init;
+  document.getElementById('sidebar-av').textContent = user.init;
+  document.getElementById('sidebar-name').textContent = user.name;
+  document.getElementById('sidebar-biz').textContent = user.biz;
+
+  renderSidebarLinks('sidebar-links');
+  renderSidebarLinks('drawer-links');
+  renderFilters();
+  renderFeed();
+  renderSavedPosts();
+  renderNearby();
+  renderTrending();
+}
+
+function profileHref(slug) {
+  return slug === 'me' ? 'profile.html?profile=me' : `profile.html?person=${slug}`;
+}
+
+function renderSidebarLinks(targetId) {
+  const el = document.getElementById(targetId);
+  el.innerHTML = NAV_LINKS.map(l=>`
+    <a class="ms-nav-link${l.active?' active':''}" href="${l.href}" onclick="setActive(this,'${l.label}')">
+      <i class="ti ${l.icon}" aria-hidden="true"></i> ${l.label}
+      ${l.badge?`<span class="badge">${l.badge}</span>`:''}
+    </a>`).join('');
+}
+
+function setActive(el, label) {
+  document.querySelectorAll('.ms-nav-link').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll(`#drawer-links .ms-nav-link, #sidebar-links .ms-nav-link`).forEach(x=>{
+    if(x.textContent.trim().startsWith(label)) x.classList.add('active');
+  });
+  closeDrawer();
+}
+
+function renderFilters() {
+  document.getElementById('filter-bar').innerHTML = FILTERS.map(f=>
+    `<button class="ms-filter${f===activeFilter?' active':''}" onclick="setFilter('${f}')">${f}</button>`
+  ).join('');
+}
+
+function setFilter(f) {
+  activeFilter = f;
+  renderFilters();
+  renderFeed();
+}
+
+function renderFeed() {
+  const key = CAT_MAP[activeFilter];
+  const visible = key ? posts.filter(p=>p.catKey===key) : posts;
+  const feed = document.getElementById('feed');
+  if(!visible.length){feed.innerHTML=`<div style="text-align:center;padding:3rem;color:#8A7B6B;font-size:14px">No posts yet in this category.</div>`;return;}
+  feed.innerHTML = visible.map((p,i)=>postHTML(p,posts.indexOf(p))).join('');
+}
+
+function postHTML(p, idx) {
+  const tagClass = `tag-${p.catKey}`;
+  const catLabel = {q:'Question',w:'Win',s:'Struggle',r:'Resource',h:'Hiring'}[p.catKey];
+  const href = profileHref(p.slug || 'me');
+  return `<div class="ms-post-card" id="card-${idx}">
+    <div class="ms-post-header">
+      <a class="ms-post-av-sm" href="${href}" style="background:${p.av};text-decoration:none">${p.init}</a>
+      <div class="ms-post-meta">
+        <a class="ms-post-bizname" href="${href}">${p.owner || p.biz}</a>
+        <div class="ms-post-sub">${p.biz} &nbsp;·&nbsp; ${p.type} &nbsp;·&nbsp; ${p.loc} &nbsp;·&nbsp; ${p.time}</div>
+      </div>
+      <span class="ms-post-tag ${tagClass}">${catLabel}</span>
+    </div>
+    <div class="ms-post-text">${p.text}</div>
+    <div class="ms-post-footer">
+      <button class="ms-action-btn${p.liked?' liked':''}" onclick="toggleLike(${idx})">
+        <i class="ti ${p.liked?'ti-heart-filled':'ti-heart'}" aria-hidden="true"></i> Likes <span id="likes-${idx}">${p.likes}</span>
+      </button>
+      <button class="ms-action-btn" onclick="sendPrompt('Show me tips for responding to this MainStreet post: ${p.text.substring(0,60).replace(/'/g,'')}...')">
+        <i class="ti ti-message-circle" aria-hidden="true"></i> Comments ${p.comments}
+      </button>
+      <button class="ms-action-btn save-btn${p.saved?' saved':''}" onclick="toggleSave(${idx})">
+        <i class="ti ${p.saved?'ti-bookmark-filled':'ti-bookmark'}" aria-hidden="true"></i> ${p.saved?'Saved':'Save'}
+      </button>
+      <span class="ms-spacer"></span>
+      <button class="ms-action-btn"><i class="ti ti-share" aria-hidden="true"></i></button>
+    </div>
+  </div>`;
+}
+
+function toggleLike(idx) {
+  posts[idx].liked = !posts[idx].liked;
+  posts[idx].likes += posts[idx].liked ? 1 : -1;
+  const el = document.getElementById(`likes-${idx}`);
+  if(el) el.textContent = posts[idx].likes;
+  const card = document.getElementById(`card-${idx}`);
+  if(card){
+    const btn = card.querySelector('.ms-action-btn');
+    btn.classList.toggle('liked', posts[idx].liked);
+    btn.querySelector('i').className = `ti ${posts[idx].liked?'ti-heart-filled':'ti-heart'}`;
+  }
+}
+
+function toggleSave(idx) {
+  posts[idx].saved = !posts[idx].saved;
+  renderFeed();
+  renderSavedPosts();
+}
+
+function renderNearby() {
+  document.getElementById('nearby-list').innerHTML = NEARBY.map((p,i)=>`
+    <div class="ms-nearby-card">
+      <a class="ms-nearby-av" href="${profileHref(p.slug)}" style="background:${p.col};text-decoration:none">${p.init}</a>
+      <div class="ms-nearby-info">
+        <a class="ms-nearby-name" href="${profileHref(p.slug)}">${p.name}</a>
+        <div class="ms-nearby-sub">${p.biz}</div>
+        <div class="ms-nearby-sub">${p.type} &nbsp;·&nbsp; ${p.loc}</div>
+      </div>
+      <button class="ms-connect-btn" id="conn-${i}" onclick="connect(${i})">Connect</button>
+    </div>`).join('');
+}
+
+function renderSavedPosts() {
+  const el = document.getElementById('saved-posts');
+  const saved = posts.map((p, idx)=>({p, idx})).filter(item=>item.p.saved);
+  if(!saved.length){
+    el.innerHTML = `<div class="ms-saved-empty">Posts you save will appear here for quick follow-up.</div>`;
+    return;
+  }
+  el.innerHTML = saved.map(({p, idx})=>`
+    <a class="ms-saved-item" href="#card-${idx}" onclick="jumpToPost(${idx})">
+      <div class="ms-saved-title">${p.owner || p.biz}: ${p.text.substring(0,58)}${p.text.length > 58 ? '...' : ''}</div>
+      <div class="ms-saved-meta">${p.cat} · ${p.time}</div>
+    </a>`).join('');
+}
+
+function jumpToPost(idx) {
+  activeFilter = 'All';
+  renderFilters();
+  renderFeed();
+  setTimeout(()=>{
+    const card = document.getElementById(`card-${idx}`);
+    if(card) card.scrollIntoView({behavior:'smooth', block:'center'});
+  }, 0);
+}
+
+function connect(i) {
+  const btn = document.getElementById('conn-'+i);
+  btn.textContent = '✓ Connected';
+  btn.classList.add('connected');
+}
+
+function renderTrending() {
+  document.getElementById('trending-list').innerHTML = TRENDING.map(t=>`
+    <div class="ms-trend-item">
+      <div class="ms-trend-tag">${t.icon}</div>
+      <span class="ms-trend-text">${t.tag}</span>
+      <span class="ms-trend-count">${t.count}</span>
+    </div>`).join('');
+}
+
+function expandPost() {
+  document.getElementById('post-trigger').style.display='none';
+  document.getElementById('post-expanded').style.display='block';
+  document.getElementById('post-text').style.display='block';
+  document.getElementById('post-actions').style.display='flex';
+  setTimeout(()=>document.getElementById('post-text').focus(),50);
+}
+
+function collapsePost() {
+  document.getElementById('post-trigger').style.display='block';
+  document.getElementById('post-expanded').style.display='none';
+  selectedCat = null; selectedCatKey = null;
+  document.querySelectorAll('.ms-cat-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('post-text').value='';
+  document.getElementById('cat-hint').textContent='';
+}
+
+function selectCat(btn, cat, key) {
+  document.querySelectorAll('.ms-cat-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedCat = cat; selectedCatKey = key;
+  document.getElementById('cat-hint').textContent='';
+}
+
+function submitPost() {
+  const text = document.getElementById('post-text').value.trim();
+  if(!selectedCat){document.getElementById('cat-hint').textContent='Please pick a category first';return;}
+  if(!text){document.getElementById('cat-hint').textContent='Please write something before posting';return;}
+  const initials = user.init || '?';
+  const newPost = {
+    owner: user.name, slug:'me',
+    biz: user.biz, type: user.type||'Business',
+    loc: user.city&&user.state ? user.city+', '+user.state : 'Your location',
+    time:'Just now', cat:selectedCat, catKey:selectedCatKey,
+    col:'#D4842A', init:initials, av:'#D4842A',
+    text, likes:0, comments:0, saved:false, liked:false
+  };
+  posts.unshift(newPost);
+  collapsePost();
+  activeFilter = 'All';
+  renderFilters();
+  renderFeed();
+  renderSavedPosts();
+}
+
+function sendPrompt(text) {
+  alert(text);
+}
+
+function openDrawer() {
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').style.display='block';
+}
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').style.display='none';
+}
+
+init();
+</script>

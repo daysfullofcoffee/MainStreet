@@ -1,0 +1,536 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#F7F3EC;color:#2C2416;min-height:100vh}
+.ms-nav{background:#1C2B3A;padding:0.75rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100}
+.ms-logo{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ms-logo-mark{width:30px;height:30px;background:#D4842A;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-weight:600;color:#fff;font-size:15px}
+.ms-logo-text{font-family:'Lora',serif;font-weight:600;color:#F7F3EC;font-size:17px}
+.ms-nav-links{display:flex;gap:0.25rem;margin-left:1.5rem}
+.ms-nav-pill{padding:0.4rem 0.9rem;border-radius:20px;font-size:13px;color:rgba(247,243,236,0.6);cursor:pointer;transition:all 0.2s}
+.ms-nav-pill:hover{color:#F7F3EC;background:rgba(255,255,255,0.08)}
+.ms-nav-pill.active{background:rgba(212,132,42,0.25);color:#F4C775}
+.ms-avatar{width:32px;height:32px;background:#D4842A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;color:#fff;font-size:13px;margin-left:auto;flex-shrink:0;text-decoration:none}
+
+.ms-tabs{display:flex;gap:0;background:#fff;border-bottom:1px solid #E8E0D4;padding:0 1.5rem;position:sticky;top:0;z-index:90}
+.ms-tab{padding:1rem 1.5rem;font-size:15px;font-weight:400;color:#8A7B6B;cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s;display:flex;align-items:center;gap:8px}
+.ms-tab:hover{color:#1C2B3A}
+.ms-tab.active{color:#1C2B3A;border-bottom-color:#D4842A;font-weight:500}
+.ms-tab i{font-size:17px}
+
+.ms-page{display:none;animation:fadeIn 0.3s ease}
+.ms-page.visible{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* LOCAL CIRCLE */
+.lc-wrap{max-width:1080px;margin:0 auto;padding:1.5rem 1rem}
+.lc-header{margin-bottom:1.25rem}
+.lc-title{font-family:'Lora',serif;font-size:22px;font-weight:600;color:#1C2B3A;margin-bottom:0.25rem}
+.lc-sub{font-size:14px;color:#6B5E50}
+.lc-layout{display:grid;grid-template-columns:1fr 300px;gap:1.25rem;align-items:start}
+.lc-main{min-width:0}
+
+.lc-map{background:#E8F0E8;border-radius:12px;border:1px solid #D0DCCA;height:200px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;position:relative;overflow:hidden}
+.lc-map-bg{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 39px,#C8D8C0 39px,#C8D8C0 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,#C8D8C0 39px,#C8D8C0 40px);opacity:0.5}
+.lc-map-road{position:absolute;background:#D4C9A8;height:18px;width:100%;top:50%;transform:translateY(-50%)}
+.lc-map-road2{position:absolute;background:#D4C9A8;width:18px;height:100%;left:45%;top:0}
+.lc-map-center{position:relative;z-index:2;text-align:center}
+.lc-map-pin{font-size:32px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.2))}
+.lc-map-label{background:#1C2B3A;color:#F7F3EC;font-size:11px;padding:3px 8px;border-radius:10px;margin-top:4px;display:inline-block}
+.lc-pin-dot{position:absolute;width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.3)}
+
+.lc-filter-row{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.lc-filter{padding:0.35rem 0.85rem;border-radius:20px;border:1.5px solid #D9D1C4;background:#fff;font-size:12px;color:#6B5E50;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.lc-filter:hover{border-color:#1C2B3A;color:#1C2B3A}
+.lc-filter.active{background:#1C2B3A;color:#F7F3EC;border-color:#1C2B3A}
+
+.lc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lc-card{background:#fff;border-radius:12px;border:1px solid #E8E0D4;padding:1.1rem;transition:border-color 0.2s}
+.lc-card:hover{border-color:#C9BFAF}
+.lc-card-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:0.75rem}
+.lc-card-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;color:#fff;font-size:15px;flex-shrink:0}
+.lc-card-name{font-size:14px;font-weight:500;color:#1C2B3A;line-height:1.3;text-decoration:none;display:inline-block}
+.lc-card-name:hover{text-decoration:underline}
+.lc-card-biz{font-size:13px;color:#D4842A;font-weight:400}
+.lc-card-meta{font-size:11px;color:#8A7B6B;margin-top:2px}
+.lc-dist-badge{display:inline-flex;align-items:center;gap:4px;background:#F0EAE0;padding:2px 7px;border-radius:10px;font-size:11px;color:#6B5E50;margin-left:auto;flex-shrink:0}
+.lc-bio{font-size:13px;color:#4A3B2C;line-height:1.55;margin-bottom:0.85rem;border-left:3px solid #E8E0D4;padding-left:0.6rem}
+.lc-card-btns{display:flex;gap:0.5rem}
+.lc-btn{flex:1;padding:0.4rem 0;border-radius:7px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s;text-align:center;border:1.5px solid}
+.lc-btn-msg{background:#1C2B3A;color:#F7F3EC;border-color:#1C2B3A}
+.lc-btn-msg:hover{background:#243547}
+.lc-btn-ref{background:transparent;color:#D4842A;border-color:#D4842A}
+.lc-btn-ref:hover{background:#FDF3E6}
+
+.lc-sidebar{}
+.lc-events-card{background:#fff;border-radius:12px;border:1px solid #E8E0D4;padding:1.25rem;margin-bottom:1.25rem}
+.lc-events-title{font-family:'Lora',serif;font-size:15px;font-weight:600;color:#1C2B3A;margin-bottom:1rem}
+.lc-event{padding:0.85rem 0;border-bottom:1px solid #F0EAE0}
+.lc-event:last-child{border-bottom:none;padding-bottom:0}
+.lc-event-date{font-size:11px;font-weight:500;color:#D4842A;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.25rem}
+.lc-event-name{font-size:14px;font-weight:500;color:#1C2B3A;margin-bottom:0.2rem}
+.lc-event-loc{font-size:12px;color:#8A7B6B;margin-bottom:0.6rem;display:flex;align-items:center;gap:4px}
+.lc-rsvp-btn{padding:0.3rem 0.85rem;background:#D4842A;color:#fff;border:none;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s}
+.lc-rsvp-btn:hover{background:#C07520}
+.lc-rsvp-btn.going{background:#3B6D11}
+
+.lc-stats-card{background:#1C2B3A;border-radius:12px;padding:1.25rem;color:#F7F3EC}
+.lc-stats-title{font-family:'Lora',serif;font-size:14px;font-weight:600;margin-bottom:1rem;color:#F4C775}
+.lc-stat-row{display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0;border-bottom:1px solid rgba(247,243,236,0.1)}
+.lc-stat-row:last-child{border-bottom:none}
+.lc-stat-label{font-size:12px;color:rgba(247,243,236,0.6)}
+.lc-stat-val{font-size:14px;font-weight:500;color:#F7F3EC}
+
+/* MY CIRCLE ROOM */
+.ir-wrap{display:grid;grid-template-columns:1fr 260px;max-width:1080px;margin:0 auto;gap:0;height:calc(100vh - 56px)}
+.ir-main{display:flex;flex-direction:column;border-right:1px solid #E8E0D4;min-width:0}
+.ir-header{background:#fff;border-bottom:1px solid #E8E0D4;padding:1rem 1.25rem;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.ir-room-av{width:40px;height:40px;background:#1C2B3A;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ir-room-name{font-family:'Lora',serif;font-size:16px;font-weight:600;color:#1C2B3A}
+.ir-room-meta{font-size:12px;color:#8A7B6B}
+.ir-room-badge{margin-left:auto;background:#EAF3DE;color:#3B6D11;font-size:11px;padding:3px 10px;border-radius:10px;font-weight:500;flex-shrink:0}
+
+.ir-messages{flex:1;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:1rem;background:#F7F3EC}
+.ir-msg{display:flex;gap:10px;align-items:flex-start}
+.ir-msg-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;color:#fff;font-size:13px;flex-shrink:0}
+.ir-msg-body{flex:1;min-width:0}
+.ir-msg-head{display:flex;align-items:baseline;gap:8px;margin-bottom:0.25rem;flex-wrap:wrap}
+.ir-msg-name{font-size:13px;font-weight:500;color:#1C2B3A;text-decoration:none}
+.ir-msg-name:hover{text-decoration:underline}
+.ir-msg-biz{font-size:11px;color:#8A7B6B}
+.ir-msg-time{font-size:11px;color:#A0917F;margin-left:auto}
+.ir-msg-bubble{background:#fff;border-radius:0 10px 10px 10px;border:1px solid #E8E0D4;padding:0.65rem 0.85rem;font-size:14px;color:#2C2416;line-height:1.6}
+.ir-msg-bubble.own{background:#FDF3E6;border-color:#EBC98A;border-radius:10px 0 10px 10px}
+.ir-msg-reactions{display:flex;gap:4px;margin-top:0.4rem}
+.ir-reaction{background:#fff;border:1px solid #E8E0D4;border-radius:10px;padding:2px 8px;font-size:12px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:3px;color:#6B5E50}
+.ir-reaction:hover{border-color:#D4842A;background:#FDF3E6}
+.ir-reaction.active{background:#FDF3E6;border-color:#D4842A;color:#D4842A}
+.ir-date-divider{text-align:center;font-size:11px;color:#A0917F;padding:0.5rem 0;display:flex;align-items:center;gap:0.75rem}
+.ir-date-divider::before,.ir-date-divider::after{content:'';flex:1;border-top:1px solid #DDD5C8}
+
+.ir-input-bar{background:#fff;border-top:1px solid #E8E0D4;padding:0.85rem 1.25rem;display:flex;gap:0.75rem;align-items:center;flex-shrink:0}
+.ir-input{flex:1;padding:0.6rem 1rem;background:#F7F3EC;border:1.5px solid #E8E0D4;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:14px;color:#2C2416;outline:none;transition:border-color 0.2s}
+.ir-input:focus{border-color:#D4842A;background:#fff}
+.ir-send-btn{width:36px;height:36px;background:#D4842A;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s;flex-shrink:0;color:#fff;font-size:16px}
+.ir-send-btn:hover{background:#C07520}
+
+.ir-sidebar{background:#fff;border-left:1px solid #E8E0D4;display:flex;flex-direction:column;overflow-y:auto}
+.ir-sidebar-section{padding:1.25rem;border-bottom:1px solid #E8E0D4}
+.ir-sidebar-title{font-size:11px;font-weight:500;color:#A0917F;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.85rem;display:flex;align-items:center;gap:6px}
+.ir-sidebar-title i{font-size:14px}
+.ir-pinned-item{display:flex;align-items:flex-start;gap:8px;padding:0.6rem 0;border-bottom:1px solid #F0EAE0;cursor:pointer}
+.ir-pinned-item:last-child{border-bottom:none}
+.ir-pinned-icon{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ir-pinned-name{font-size:13px;font-weight:500;color:#1C2B3A;line-height:1.3;margin-bottom:1px}
+.ir-pinned-src{font-size:11px;color:#8A7B6B}
+.ir-member-row{display:flex;align-items:center;gap:8px;padding:0.4rem 0}
+.ir-member-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#fff;flex-shrink:0}
+.ir-member-name{font-size:13px;color:#2C2416;text-decoration:none}
+.ir-member-name:hover{text-decoration:underline}
+.ir-member-loc{font-size:11px;color:#A0917F;margin-left:auto}
+.ir-online-dot{width:7px;height:7px;border-radius:50%;background:#3B6D11;flex-shrink:0}
+
+@media(max-width:860px){
+  .lc-layout{grid-template-columns:1fr}
+  .lc-grid{grid-template-columns:1fr}
+  .ir-wrap{grid-template-columns:1fr;height:auto}
+  .ir-sidebar{display:none}
+  .ir-messages{max-height:400px}
+}
+@media(max-width:600px){
+  .ms-nav-links{display:none}
+  .lc-grid{grid-template-columns:1fr}
+}
+</style>
+
+<div id="app">
+<div class="ms-tabs">
+  <div class="ms-tab active" onclick="switchTab('circle',this)"><i class="ti ti-map-pin" aria-hidden="true"></i> Local Circle</div>
+  <div class="ms-tab" onclick="switchTab('room',this)"><i class="ti ti-users" aria-hidden="true"></i> My Circle</div>
+</div>
+
+<!-- LOCAL CIRCLE -->
+<div id="page-circle" class="ms-page visible">
+  <div class="lc-wrap">
+    <div class="lc-header">
+      <div class="lc-title" id="lc-title">MainStreet — Business owners near you</div>
+      <div class="lc-sub" id="lc-sub">Showing owners in your area. Connect, refer, and grow together.</div>
+    </div>
+    <div class="lc-layout">
+      <div class="lc-main">
+        <div class="lc-map">
+          <div class="lc-map-bg"></div>
+          <div class="lc-map-road"></div>
+          <div class="lc-map-road2"></div>
+          <div class="lc-pin-dot" style="background:#185FA5;top:38%;left:28%"></div>
+          <div class="lc-pin-dot" style="background:#3B6D11;top:60%;left:62%"></div>
+          <div class="lc-pin-dot" style="background:#854F0B;top:30%;left:70%"></div>
+          <div class="lc-pin-dot" style="background:#533AB5;top:68%;left:35%"></div>
+          <div class="lc-map-center">
+            <span class="lc-map-pin">📍</span>
+            <span class="lc-map-label" id="map-label">Your location</span>
+          </div>
+        </div>
+        <div class="lc-filter-row" id="type-filters"></div>
+        <div class="lc-grid" id="member-grid"></div>
+      </div>
+      <div class="lc-sidebar">
+        <div class="lc-events-card">
+          <div class="lc-events-title">📅 Happening near you</div>
+          <div id="events-list"></div>
+        </div>
+        <div class="lc-stats-card">
+          <div class="lc-stats-title">Your local circle</div>
+          <div class="lc-stat-row"><span class="lc-stat-label">Owners nearby</span><span class="lc-stat-val">24</span></div>
+          <div class="lc-stat-row"><span class="lc-stat-label">Active this week</span><span class="lc-stat-val">17</span></div>
+          <div class="lc-stat-row"><span class="lc-stat-label">Your connections</span><span class="lc-stat-val">3</span></div>
+          <div class="lc-stat-row"><span class="lc-stat-label">Referrals sent</span><span class="lc-stat-val">0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MY CIRCLE ROOM -->
+<div id="page-room" class="ms-page">
+  <div class="ir-wrap">
+    <div class="ir-main">
+      <div class="ir-header">
+        <div class="ir-room-av" id="room-av">🍽️</div>
+        <div>
+          <div class="ir-room-name" id="room-name">Restaurant Owners Room</div>
+          <div class="ir-room-meta" id="room-meta">Private · 38 members · 12 active today</div>
+        </div>
+        <div class="ir-room-badge">🔒 Private</div>
+      </div>
+      <div class="ir-messages" id="ir-messages"></div>
+      <div class="ir-input-bar">
+        <input class="ir-input" id="ir-input" placeholder="Message the room..." onkeydown="if(event.key==='Enter')sendMsg()" />
+        <button class="ir-send-btn" onclick="sendMsg()" aria-label="Send"><i class="ti ti-send" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="ir-sidebar">
+      <div class="ir-sidebar-section">
+        <div class="ir-sidebar-title"><i class="ti ti-pin" aria-hidden="true"></i> Pinned resources</div>
+        <div id="pinned-list"></div>
+      </div>
+      <div class="ir-sidebar-section">
+        <div class="ir-sidebar-title"><i class="ti ti-circle-filled" style="color:#3B6D11;font-size:10px" aria-hidden="true"></i> Online now</div>
+        <div id="online-members"></div>
+      </div>
+      <div class="ir-sidebar-section">
+        <div class="ir-sidebar-title"><i class="ti ti-users" aria-hidden="true"></i> All members</div>
+        <div id="all-members"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const LOCAL_MEMBERS = [
+  {init:'RK',av:'#185FA5',slug:'ray-kim',name:'Ray Kim',biz:"Ray's Auto Shop",type:'Contractor / Trades',dist:'0.3 mi',bio:'Second-generation mechanic serving Nashville for 12 years. Specialise in European vehicles and fleet maintenance.',connected:false,referred:false},
+  {init:'ML',av:'#3B6D11',slug:'maria-lopez',name:'Maria Lopez',biz:"Lola's Kitchen",type:'Restaurant',dist:'0.6 mi',bio:'Family-run Mexican restaurant open since 2019. We cater events and offer cooking classes on weekends.',connected:false,referred:false},
+  {init:'SC',av:'#854F0B',slug:'sarah-chen',name:'Sarah Chen',biz:'Bloom Studio',type:'Salon / Beauty',dist:'1.1 mi',bio:'Boutique salon focused on colour and bridal. We believe every client deserves to feel like themselves, just better.',connected:false,referred:false},
+  {init:'DW',av:'#533AB5',slug:'derek-walsh',name:'Derek Walsh',biz:'Walsh Marketing Co.',type:'Marketing / Agency',dist:'1.4 mi',bio:'Small business marketing specialist. We help local businesses get found online without blowing their budget.',connected:false,referred:false},
+  {init:'PJ',av:'#1C2B3A',slug:'priya-joshi',name:'Priya Joshi',biz:'FitLife Studio',type:'Gym / Fitness',dist:'1.8 mi',bio:'Boutique fitness studio offering small-group training. We cap classes at 10 so every member gets real coaching.',connected:false,referred:false},
+  {init:'BT',av:'#A32D2D',slug:'ben-torres',name:'Ben Torres',biz:'Torres & Sons Plumbing',type:'Contractor / Trades',dist:'2.1 mi',bio:'Licensed master plumber, 3rd generation. Residential and light commercial. No job too small.',connected:false,referred:false},
+];
+
+const EVENTS = [
+  {emoji:'☕',name:'MainStreet Morning Coffee',date:'Tue, May 26 · 8:00 AM',loc:'The Well Coffee, East Nashville',going:false},
+  {emoji:'📊',name:'Cash Flow Workshop',date:'Thu, May 28 · 6:00 PM',loc:'Nashville Small Biz Center',going:false},
+  {emoji:'🤝',name:'Monthly Networking Lunch',date:'Fri, Jun 6 · 12:00 PM',loc:'Dozen Bakery, 12th Ave S',going:false},
+];
+
+const TYPE_FILTERS = ['All','Restaurant','Salon / Beauty','Retail','Contractor / Trades','Gym / Fitness','Marketing / Agency','Consultant'];
+
+const ROOM_DATA = {
+  'Restaurant':{emoji:'🍽️',name:'Restaurant Owners Room',members:38,active:12,resources:[
+    {icon:'📊',name:'Menu Engineering 101',src:'Restaurant Business Online',url:'#'},
+    {icon:'💰',name:'Food Cost Calculator',src:'Toast POS Blog',url:'#'},
+    {icon:'📋',name:'Health Code Checklist',src:'Nashville Dept of Health',url:'#'},
+    {icon:'👥',name:'Tipping Law Updates 2024',src:'National Restaurant Assoc.',url:'#'},
+  ],messages:[
+    {init:'ML',av:'#3B6D11',name:'Maria L.',biz:"Lola's Kitchen",time:'9:14 AM',text:"Anyone switched to a fixed weekly menu? We did it in March and our food cost dropped from 34% to 28%. Game changer.",reactions:['👍 8','🔥 4']},
+    {init:'JB',av:'#185FA5',name:'James B.',biz:'The Biscuit Bar',time:'9:22 AM',text:"We tried it for brunch only. Customers actually liked it — less decision fatigue. Might expand it to weekday lunch.",reactions:['👍 5']},
+    {init:'TR',av:'#854F0B',name:'Tanya R.',biz:"Rosie's Diner",time:'9:45 AM',text:"Question: how are you all handling delivery platform fees? DoorDash is eating 30% of every order. Thinking of going direct only.",reactions:['😬 11','💯 6']},
+    {init:'ML',av:'#3B6D11',name:'Maria L.',biz:"Lola's Kitchen",time:'9:51 AM',text:"Tanya — we dropped DoorDash 6 months ago and built a simple ordering page on our website. Lost some volume initially, now we're ahead on margin.",reactions:['🙌 9','👍 7']},
+    {init:'KC',av:'#533AB5',name:'Kevin C.',biz:'Corner Bistro',time:'10:03 AM',text:"What POS are people using? We're on Square but the restaurant features feel like an afterthought. Looking at Toast but the contracts make me nervous.",reactions:['👍 3']},
+  ]},
+  'Salon / Beauty':{emoji:'✂️',name:'Salon & Beauty Room',members:29,active:8,resources:[
+    {icon:'📱',name:'Social Media for Salons Guide',src:'Behind the Chair',url:'#'},
+    {icon:'💅',name:'Retail Revenue Playbook',src:'Salon Today',url:'#'},
+    {icon:'📋',name:'Booth Rental Agreement Template',src:'MainStreet Legal Library',url:'#'},
+    {icon:'💰',name:'Pricing Calculator for Stylists',src:'Thryv Blog',url:'#'},
+  ],messages:[
+    {init:'SC',av:'#854F0B',name:'Sarah C.',biz:'Bloom Studio',time:'10:00 AM',text:"Anyone else struggling with no-shows since the pandemic? We've had 3 this week already. Thinking of requiring deposits.",reactions:['😤 12','💯 9']},
+    {init:'KA',av:'#3B6D11',name:'Kim A.',biz:'The Cut Collective',time:'10:08 AM',text:"We implemented a 50% deposit 18 months ago. No-shows dropped 80%. A few clients left but they were the problem clients anyway.",reactions:['👍 14','🙌 8']},
+    {init:'JM',av:'#185FA5',name:'Jana M.',biz:'Studio J',time:'10:15 AM',text:"Which booking software are you all using? We're on Fresha and it's mostly fine but the client communication features are weak.",reactions:['👍 4']},
+  ]},
+  'Gym / Fitness':{emoji:'💪',name:'Gym & Fitness Room',members:22,active:6,resources:[
+    {icon:'📊',name:'Member Retention Benchmarks',src:'IHRSA Report',url:'#'},
+    {icon:'💰',name:'Pricing Gym Memberships Guide',src:'Wodify Blog',url:'#'},
+    {icon:'📋',name:'Liability Waiver Template',src:'MainStreet Legal Library',url:'#'},
+    {icon:'👥',name:'Instructor Comp Structures',src:'Fitness Business Podcast',url:'#'},
+  ],messages:[
+    {init:'PJ',av:'#1C2B3A',name:'Priya J.',biz:'FitLife Studio',time:'11:00 AM',text:"We raised rates $10/month this week. Lost 4 members but the math still works in our favour. Anyone have scripts for communicating price increases?",reactions:['👍 6','💯 4']},
+    {init:'MG',av:'#533AB5',name:'Marcus G.',biz:'Iron & Oak Gym',time:'11:12 AM',text:"We do a 60-day notice with a personal email from me explaining why. Always tie it to something concrete — new equipment, added class times. Churn goes way down.",reactions:['🙌 11','👍 8']},
+  ]},
+  'Contractor / Trades':{emoji:'🔧',name:'Contractor & Trades Room',members:31,active:9,resources:[
+    {icon:'📋',name:'Contract Template Library',src:'HomeAdvisor Pro',url:'#'},
+    {icon:'💰',name:'Job Costing Spreadsheet',src:'MainStreet Tools',url:'#'},
+    {icon:'🏛️',name:'TN Contractor License Guide',src:'TN Dept of Commerce',url:'#'},
+    {icon:'👥',name:'Hiring Subcontractors Guide',src:'NFIB Resources',url:'#'},
+  ],messages:[
+    {init:'RK',av:'#185FA5',name:'Ray K.',biz:"Ray's Auto Shop",time:'8:30 AM',text:"General liability insurance went up 40% at renewal. Zero claims in 6 years. Anyone else seeing this or should I be shopping around harder?",reactions:['😤 15','👍 7']},
+    {init:'BT',av:'#A32D2D',name:'Ben T.',biz:'Torres & Sons Plumbing',time:'8:41 AM',text:"Same story here. Switched brokers last year and saved 22%. Use an independent broker who shops multiple carriers — the captive agents only have one option.",reactions:['👍 13','💯 9']},
+    {init:'RK',av:'#185FA5',name:'Ray K.',biz:"Ray's Auto Shop",time:'8:48 AM',text:"Do you have a broker you'd recommend? Happy to pay a referral fee or just buy you a coffee.",reactions:['😄 6']},
+  ]},
+  'default':{emoji:'💼',name:'Business Owners Room',members:18,active:5,resources:[
+    {icon:'📊',name:'Small Biz Financial Health Check',src:'SCORE.org',url:'#'},
+    {icon:'💰',name:'Pricing Your Services Guide',src:'HubSpot Blog',url:'#'},
+    {icon:'📋',name:'Employee Handbook Template',src:'MainStreet HR Library',url:'#'},
+    {icon:'🏛️',name:'TN Business Resources',src:'TN Dept of Commerce',url:'#'},
+  ],messages:[
+    {init:'CC',av:'#1C2B3A',name:'Chris C.',biz:'Cornerstone Consulting',time:'9:00 AM',text:"What tools are people using for client proposals? Looking for something that looks professional without costing a fortune.",reactions:['👍 7']},
+    {init:'AM',av:'#3B6D11',name:'Abby M.',biz:'Main & Vine Retail',time:'9:15 AM',text:"We use PandaDoc free tier. It's been solid for basic proposals. If you need e-signatures and tracking, the paid plan is worth it.",reactions:['👍 9','💯 4']},
+  ]},
+};
+
+const ONLINE_MEMBERS = [
+  {init:'ML',av:'#3B6D11',slug:'maria-lopez',name:'Maria L.',loc:'Nashville'},
+  {init:'RK',av:'#185FA5',slug:'ray-kim',name:'Ray K.',loc:'Nashville'},
+  {init:'DW',av:'#533AB5',slug:'derek-walsh',name:'Derek W.',loc:'Brentwood'},
+];
+const ALL_MEMBERS = [
+  {init:'SC',av:'#854F0B',slug:'sarah-chen',name:'Sarah C.',loc:'Nashville'},
+  {init:'PJ',av:'#1C2B3A',slug:'priya-joshi',name:'Priya J.',loc:'Franklin'},
+  {init:'BT',av:'#A32D2D',slug:'ben-torres',name:'Ben T.',loc:'Nashville'},
+  {init:'KC',av:'#533AB5',slug:'kevin-carter',name:'Kevin C.',loc:'Antioch'},
+];
+
+let user = {init:'?',name:'You',biz:'Your Business',type:'',city:''};
+let activeTypeFilter = 'All';
+let roomData = ROOM_DATA['default'];
+let messages = [];
+
+const PROFILE_LOOKUP = {
+  "Maria L.": "maria-lopez",
+  "Maria Lopez": "maria-lopez",
+  "Lola's Kitchen": "maria-lopez",
+  "Ray K.": "ray-kim",
+  "Ray Kim": "ray-kim",
+  "Ray's Auto Shop": "ray-kim",
+  "Sarah C.": "sarah-chen",
+  "Sarah Chen": "sarah-chen",
+  "Bloom Studio": "sarah-chen",
+  "Derek W.": "derek-walsh",
+  "Derek Walsh": "derek-walsh",
+  "Walsh Marketing Co.": "derek-walsh",
+  "Priya J.": "priya-joshi",
+  "Priya Joshi": "priya-joshi",
+  "Ben T.": "ben-torres",
+  "Ben Torres": "ben-torres"
+};
+
+function profileHref(slug) {
+  return slug === 'me' ? 'profile.html?profile=me' : `profile.html?person=${slug}`;
+}
+
+function slugFor(item) {
+  return item.slug || PROFILE_LOOKUP[item.name] || PROFILE_LOOKUP[item.biz] || 'maria-lopez';
+}
+
+function init() {
+  try {
+    const raw = localStorage.getItem('ms_user');
+    if(raw) {
+      const d = JSON.parse(raw);
+      const parts = (d.fullname||'').trim().split(' ');
+      user.init = ((parts[0]||'')[0]||(d.bizname||'?')[0]).toUpperCase();
+      user.name = d.fullname || d.bizname || 'You';
+      user.biz = d.bizname || 'Your Business';
+      user.type = d.biztype || '';
+      user.city = d.city || '';
+      user.state = d.state || '';
+    }
+  } catch(e){}
+  const city = user.city || 'Your City';
+  document.getElementById('lc-title').textContent = `MainStreet ${city} — Business owners near you`;
+  document.getElementById('lc-sub').textContent = `Showing owners near ${city}. Connect, refer, and grow together.`;
+  document.getElementById('map-label').textContent = city || 'Your location';
+
+  const rd = ROOM_DATA[user.type] || ROOM_DATA['default'];
+  roomData = rd;
+  messages = JSON.parse(JSON.stringify(rd.messages));
+
+  document.getElementById('room-av').textContent = rd.emoji;
+  document.getElementById('room-name').textContent = rd.name;
+  document.getElementById('room-meta').textContent = `Private · ${rd.members} members · ${rd.active} active today`;
+
+  renderTypeFilters();
+  renderMemberGrid();
+  renderEvents();
+  renderPinned();
+  renderOnline();
+  renderAllMembers();
+  renderMessages();
+}
+
+function renderTypeFilters() {
+  document.getElementById('type-filters').innerHTML = TYPE_FILTERS.map(f=>
+    `<button class="lc-filter${f===activeTypeFilter?' active':''}" onclick="filterType('${f}')">${f}</button>`
+  ).join('');
+}
+
+function filterType(f) {
+  activeTypeFilter = f;
+  renderTypeFilters();
+  renderMemberGrid();
+}
+
+function renderMemberGrid() {
+  const visible = activeTypeFilter === 'All' ? LOCAL_MEMBERS : LOCAL_MEMBERS.filter(m=>m.type===activeTypeFilter);
+  const grid = document.getElementById('member-grid');
+  if(!visible.length){grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:2rem;color:#8A7B6B;font-size:14px">No owners found for this filter.</div>`;return;}
+  grid.innerHTML = visible.map((m,i)=>`
+    <div class="lc-card">
+      <div class="lc-card-top">
+        <a class="lc-card-av" href="${profileHref(m.slug)}" style="background:${m.av};text-decoration:none">${m.init}</a>
+        <div style="flex:1;min-width:0">
+          <a class="lc-card-name" href="${profileHref(m.slug)}">${m.name}</a>
+          <div class="lc-card-biz">${m.biz}</div>
+          <div class="lc-card-meta">${m.type}</div>
+        </div>
+        <div class="lc-dist-badge"><i class="ti ti-map-pin" style="font-size:10px" aria-hidden="true"></i>${m.dist}</div>
+      </div>
+      <div class="lc-bio">${m.bio}</div>
+      <div class="lc-card-btns">
+        <button class="lc-btn lc-btn-msg" id="msg-${i}" onclick="msgClick(${i})">
+          <i class="ti ti-message-circle" style="font-size:13px;margin-right:3px" aria-hidden="true"></i>Message
+        </button>
+        <button class="lc-btn lc-btn-ref" id="ref-${i}" onclick="refClick(${i})">
+          <i class="ti ti-share" style="font-size:13px;margin-right:3px" aria-hidden="true"></i>Refer
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+function msgClick(i) {
+  const btn = document.getElementById('msg-'+i);
+  btn.textContent = '✓ Message sent';
+  btn.style.background = '#243547';
+  btn.disabled = true;
+}
+
+function refClick(i) {
+  const btn = document.getElementById('ref-'+i);
+  btn.textContent = '✓ Referred!';
+  btn.style.background = '#EAF3DE';
+  btn.style.color = '#3B6D11';
+  btn.style.borderColor = '#3B6D11';
+  btn.disabled = true;
+}
+
+function renderEvents() {
+  document.getElementById('events-list').innerHTML = EVENTS.map((e,i)=>`
+    <div class="lc-event">
+      <div class="lc-event-date">${e.date}</div>
+      <div class="lc-event-name">${e.emoji} ${e.name}</div>
+      <div class="lc-event-loc"><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i>${e.loc}</div>
+      <button class="lc-rsvp-btn${e.going?' going':''}" id="rsvp-${i}" onclick="rsvp(${i})">${e.going?'✓ Going':'RSVP'}</button>
+    </div>`).join('');
+}
+
+function rsvp(i) {
+  EVENTS[i].going = !EVENTS[i].going;
+  renderEvents();
+}
+
+function renderPinned() {
+  document.getElementById('pinned-list').innerHTML = roomData.resources.map(r=>`
+    <div class="ir-pinned-item">
+      <div class="ir-pinned-icon" style="background:#F0EAE0">${r.icon}</div>
+      <div>
+        <div class="ir-pinned-name">${r.name}</div>
+        <div class="ir-pinned-src">${r.src}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderOnline() {
+  document.getElementById('online-members').innerHTML = ONLINE_MEMBERS.map(m=>`
+    <div class="ir-member-row">
+      <div class="ir-online-dot"></div>
+      <a class="ir-member-av" href="${profileHref(slugFor(m))}" style="background:${m.av};text-decoration:none">${m.init}</a>
+      <a class="ir-member-name" href="${profileHref(slugFor(m))}">${m.name}</a>
+      <span class="ir-member-loc">${m.loc}</span>
+    </div>`).join('');
+}
+
+function renderAllMembers() {
+  document.getElementById('all-members').innerHTML = ALL_MEMBERS.map(m=>`
+    <div class="ir-member-row">
+      <a class="ir-member-av" href="${profileHref(slugFor(m))}" style="background:${m.av};text-decoration:none">${m.init}</a>
+      <a class="ir-member-name" href="${profileHref(slugFor(m))}">${m.name}</a>
+      <span class="ir-member-loc">${m.loc}</span>
+    </div>`).join('');
+}
+
+function renderMessages() {
+  const container = document.getElementById('ir-messages');
+  container.innerHTML = `<div class="ir-date-divider">Today</div>` +
+    messages.map((m,i)=>`
+    <div class="ir-msg">
+      <a class="ir-msg-av" href="${profileHref(slugFor(m))}" style="background:${m.av};text-decoration:none">${m.init}</a>
+      <div class="ir-msg-body">
+        <div class="ir-msg-head">
+          <a class="ir-msg-name" href="${profileHref(slugFor(m))}">${m.name}</a>
+          <span class="ir-msg-biz">${m.biz}</span>
+          <span class="ir-msg-time">${m.time}</span>
+        </div>
+        <div class="ir-msg-bubble${m.own?' own':''}">${m.text}</div>
+        <div class="ir-msg-reactions">
+          ${(m.reactions||[]).map((r,j)=>`<button class="ir-reaction" onclick="react(${i},${j})">${r}</button>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+  container.scrollTop = container.scrollHeight;
+}
+
+function react(i,j) {
+  const btns = document.getElementById('ir-messages').querySelectorAll('.ir-reaction');
+  btns.forEach(b=>b.classList.remove('active'));
+}
+
+function sendMsg() {
+  const input = document.getElementById('ir-input');
+  const text = input.value.trim();
+  if(!text) return;
+  messages.push({
+    init:user.init, av:'#D4842A', name:user.name.split(' ')[0]||'You',
+    biz:user.biz, time:'Just now', text, own:true, reactions:[]
+  });
+  input.value = '';
+  renderMessages();
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.ms-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.ms-page').forEach(p=>p.classList.remove('visible'));
+  document.getElementById('page-'+tab).classList.add('visible');
+  if (tab === 'room') {
+    history.replaceState(null, '', '#room');
+  } else {
+    history.replaceState(null, '', window.location.pathname);
+  }
+}
+
+init();
+if (window.location.hash === '#room') {
+  switchTab('room', document.querySelectorAll('.ms-tab')[1]);
+}
+</script>

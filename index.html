@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MainStreet Prototype</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f7f3ec;
+    color: #2c2416;
+    font-family: 'DM Sans', Arial, sans-serif;
+  }
+
+  .app-bar {
+    background: #1c2b3a;
+    border-bottom: 1px solid rgba(247, 243, 236, 0.14);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #f7f3ec;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    background: #d4842a;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font: 600 16px 'Lora', serif;
+  }
+
+  .brand-text {
+    font: 600 18px 'Lora', serif;
+  }
+
+  .prototype-nav {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-bottom: 1px;
+  }
+
+  .prototype-nav a {
+    color: rgba(247, 243, 236, 0.72);
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 14px;
+    line-height: 1;
+    padding: 10px 13px;
+    border-radius: 999px;
+    transition: background 0.16s, color 0.16s;
+  }
+
+  .prototype-nav a:hover,
+  .prototype-nav a.active {
+    color: #f7f3ec;
+    background: rgba(212, 132, 42, 0.28);
+  }
+
+  .stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+
+  iframe {
+    width: 100%;
+    flex: 1;
+    border: 0;
+    background: #f7f3ec;
+  }
+
+  @media (max-width: 720px) {
+    .app-bar {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prototype-nav {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="app-bar">
+    <a class="brand" href="mainstreet_signup.HTML" target="mainstage" data-screen="signup">
+      <span class="brand-mark">M</span>
+      <span class="brand-text">MainStreet</span>
+    </a>
+    <nav class="prototype-nav" aria-label="Prototype screens">
+      <a class="active" href="mainstreet_signup.HTML" target="mainstage" data-screen="signup">Sign up</a>
+      <a href="mainstreet_feed.html" target="mainstage" data-screen="feed">Feed</a>
+      <a href="mainstreet_circle.html" target="mainstage" data-screen="circle">Local Circle</a>
+      <a href="Mainstreet_Recomendation.html" target="mainstage" data-screen="directory">Growth Partners</a>
+      <a href="Mainstreet_messaging Page.html" target="mainstage" data-screen="messages">Messages</a>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <iframe name="mainstage" id="mainstage" src="mainstreet_signup.HTML" title="MainStreet prototype screen"></iframe>
+  </main>
+
+<script>
+  const links = Array.from(document.querySelectorAll('[data-screen]'));
+  const frame = document.getElementById('mainstage');
+
+  function setActive(screen) {
+    links.forEach(link => link.classList.toggle('active', link.dataset.screen === screen));
+  }
+
+  links.forEach(link => {
+    link.addEventListener('click', () => setActive(link.dataset.screen));
+  });
+
+  frame.addEventListener('load', () => {
+    try {
+      const file = frame.contentWindow.location.pathname.toLowerCase();
+      const hash = frame.contentWindow.location.hash;
+      if (file.endsWith('mainstreet_signup.html')) setActive('signup');
+      else if (file.endsWith('mainstreet_feed.html')) setActive('feed');
+      else if (file.endsWith('mainstreet_circle.html') && hash === '#room') setActive('room');
+      else if (file.endsWith('mainstreet_circle.html')) setActive('circle');
+      else if (file.endsWith('mainstreet_recomendation.html')) setActive('directory');
+      else if (file.endsWith('mainstreet_messaging%20page.html')) setActive('messages');
+    } catch (error) {
+      // Some browsers limit iframe location reads on file:// pages.
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MainStreet Profile</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',Arial,sans-serif;background:#F7F3EC;color:#2C2416;min-height:100vh}
+.ms-nav{background:#1C2B3A;padding:0.75rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100}
+.ms-logo{display:flex;align-items:center;gap:8px;flex-shrink:0;text-decoration:none}
+.ms-logo-mark{width:30px;height:30px;background:#D4842A;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-weight:600;color:#fff;font-size:15px}
+.ms-logo-text{font-family:'Lora',serif;font-weight:600;color:#F7F3EC;font-size:17px}
+.ms-nav-links{display:flex;gap:0.25rem;margin-left:1rem;overflow-x:auto}
+.ms-nav-pill{padding:0.4rem 0.9rem;border-radius:20px;font-size:13px;color:rgba(247,243,236,0.7);text-decoration:none;white-space:nowrap}
+.ms-nav-pill:hover,.ms-nav-pill.active{color:#F7F3EC;background:rgba(212,132,42,0.25)}
+.ms-avatar-mini{width:32px;height:32px;background:#D4842A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;color:#fff;font-size:13px;margin-left:auto;text-decoration:none}
+
+.profile-wrap{max-width:1120px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.profile-hero{background:#fff;border:1px solid #E8E0D4;border-radius:12px;overflow:hidden;margin-bottom:1.25rem}
+.profile-cover{height:150px;background:linear-gradient(135deg,#1C2B3A 0%,#29435A 45%,#D4842A 100%);position:relative}
+.profile-cover-pattern{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.08),rgba(255,255,255,0.08) 1px,transparent 1px,transparent 44px)}
+.profile-head{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;padding:0 1.5rem 1.5rem;align-items:end}
+.profile-avatar{width:104px;height:104px;border-radius:22px;background:#D4842A;color:#fff;border:5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:600;margin-top:-52px;position:relative}
+.profile-name{font-family:'Lora',serif;font-size:30px;color:#1C2B3A;line-height:1.1;margin-bottom:0.3rem}
+.profile-business{font-size:16px;color:#D4842A;font-weight:500;margin-bottom:0.3rem}
+.profile-meta{font-size:13px;color:#6B5E50;line-height:1.6}
+.profile-actions{display:flex;gap:0.6rem;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.btn{border:none;border-radius:20px;padding:0.55rem 1rem;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn-primary{background:#D4842A;color:#fff}
+.btn-primary:hover{background:#C07520}
+.btn-secondary{background:#F7F3EC;color:#1C2B3A;border:1.5px solid #D9D1C4}
+.btn-secondary:hover{border-color:#D4842A;color:#D4842A}
+
+.profile-layout{display:grid;grid-template-columns:1fr 310px;gap:1.25rem;align-items:start}
+.panel{background:#fff;border:1px solid #E8E0D4;border-radius:12px;padding:1.25rem;margin-bottom:1.25rem}
+.panel-title{font-family:'Lora',serif;font-size:17px;font-weight:600;color:#1C2B3A;margin-bottom:0.9rem}
+.about-text{font-size:14px;color:#3A3024;line-height:1.75}
+.profile-tags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem}
+.tag{border:1px solid #D9D1C4;background:#F7F3EC;color:#4A3B2C;border-radius:20px;padding:0.35rem 0.75rem;font-size:12px}
+.activity-list{display:grid;gap:0.85rem}
+.activity-card{border:1px solid #EDE7DE;background:#FDFBF7;border-radius:10px;padding:1rem}
+.activity-meta{display:flex;gap:0.5rem;align-items:center;margin-bottom:0.5rem;font-size:12px;color:#8A7B6B}
+.activity-type{color:#D4842A;font-weight:500}
+.activity-text{font-size:14px;line-height:1.65;color:#2C2416;margin-bottom:0.65rem}
+.activity-stats{font-size:12px;color:#8A7B6B}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.stat{background:#F7F3EC;border:1px solid #E8E0D4;border-radius:10px;padding:0.85rem}
+.stat-value{font-size:22px;font-weight:600;color:#1C2B3A;margin-bottom:0.15rem}
+.stat-label{font-size:12px;color:#8A7B6B}
+.detail-row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #F0EAE0;padding:0.65rem 0;font-size:13px}
+.detail-row:last-child{border-bottom:none}
+.detail-label{color:#8A7B6B}
+.detail-value{color:#2C2416;text-align:right;font-weight:500}
+.recommendation{border-left:3px solid #D4842A;padding-left:0.8rem;margin-bottom:0.9rem}
+.recommendation:last-child{margin-bottom:0}
+.recommendation-text{font-size:13px;line-height:1.55;color:#3A3024}
+.recommendation-by{font-size:12px;color:#8A7B6B;margin-top:0.35rem}
+.empty-note{font-size:13px;color:#8A7B6B;line-height:1.5}
+
+@media(max-width:820px){
+  .ms-nav{align-items:flex-start;flex-wrap:wrap}
+  .ms-nav-links{order:3;width:100%;margin-left:0}
+  .profile-head{grid-template-columns:1fr;align-items:start}
+  .profile-actions{justify-content:flex-start}
+  .profile-layout{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav class="ms-nav">
+  <a class="ms-logo" href="mainstreet_feed.html">
+    <div class="ms-logo-mark">M</div>
+    <span class="ms-logo-text">MainStreet</span>
+  </a>
+  <div class="ms-nav-links">
+    <a class="ms-nav-pill" href="mainstreet_feed.html">Feed</a>
+    <a class="ms-nav-pill" href="mainstreet_circle.html">Local Circle</a>
+    <a class="ms-nav-pill" href="Mainstreet_Recomendation.html">Growth Partners</a>
+    <a class="ms-nav-pill" href="Mainstreet_messaging Page.html">Messages</a>
+  </div>
+  <a class="ms-avatar-mini active" id="mini-avatar" href="profile.html?profile=me">?</a>
+</nav>
+
+<main class="profile-wrap">
+  <section class="profile-hero">
+    <div class="profile-cover"><div class="profile-cover-pattern"></div></div>
+    <div class="profile-head">
+      <div class="profile-avatar" id="profile-avatar">?</div>
+      <div>
+        <h1 class="profile-name" id="profile-name">Your Name</h1>
+        <div class="profile-business" id="profile-business">Your Business</div>
+        <div class="profile-meta" id="profile-meta">Business type &middot; Location &middot; Member since 2026</div>
+      </div>
+      <div class="profile-actions" id="profile-actions"></div>
+    </div>
+  </section>
+
+  <div class="profile-layout">
+    <div>
+      <section class="panel">
+        <h2 class="panel-title">About</h2>
+        <p class="about-text" id="profile-bio"></p>
+        <div class="profile-tags" id="profile-tags"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Recent Activity</h2>
+        <div class="activity-list" id="profile-activity"></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="panel">
+        <h2 class="panel-title">MainStreet Stats</h2>
+        <div class="stat-grid" id="profile-stats"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Business Details</h2>
+        <div id="profile-details"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Recommendations</h2>
+        <div id="profile-recommendations"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<script>
+const PROFILES = {
+  'maria-lopez': {
+    init:'ML', color:'#3B6D11', name:'Maria Lopez', biz:"Lola's Kitchen", type:'Restaurant', location:'Nashville, TN', years:'5 years open',
+    bio:'Maria runs a family-owned Mexican restaurant focused on weekly menus, catering, and weekend cooking classes. She shares practical restaurant lessons about margins, staffing, and local partnerships.',
+    tags:['Catering','Family business','Weekly menu','Restaurant ops'],
+    stats:[['34','Connections'],['12','Referrals'],['48','Posts'],['4.9','Owner rating']],
+    details:[['Open to','Catering partnerships'],['Best intro','Restaurant owners'],['Usually replies','Same day'],['Member since','2026']],
+    posts:[
+      ['Win','Just hit our first $50k revenue month after switching to a fixed weekly menu.'],
+      ['Resource','Sharing our vendor order checklist for anyone trying to lower food waste.']
+    ],
+    recommendations:[
+      ['Maria helped us rethink our lunch menu and our margins improved within two weeks.','James B., The Biscuit Bar'],
+      ['Generous, specific, and always willing to share what actually worked.','Sarah C., Bloom Studio']
+    ]
+  },
+  'ray-kim': {
+    init:'RK', color:'#185FA5', name:'Ray Kim', biz:"Ray's Auto Shop", type:'Contractor / Trades', location:'Nashville, TN', years:'12 years open',
+    bio:'Ray is a second-generation mechanic specializing in European vehicles and fleet maintenance. His profile is built around trust signals: referrals, response time, certifications, and community reputation.',
+    tags:['Fleet maintenance','European vehicles','Referrals welcome','Licensed'],
+    stats:[['41','Connections'],['18','Referrals'],['22','Posts'],['4.8','Owner rating']],
+    details:[['Open to','Fleet clients'],['Best intro','Local employers'],['Usually replies','Within hours'],['Member since','2026']],
+    posts:[
+      ['Question','How are other contractors handling insurance increases right now?'],
+      ['Resource','Posted the checklist we use before quoting fleet maintenance work.']
+    ],
+    recommendations:[
+      ['Ray is the first person I call when a customer asks for an honest mechanic.','Ben T., Torres & Sons Plumbing'],
+      ['Clear pricing and no drama. That matters.','Derek W., Walsh Marketing Co.']
+    ]
+  },
+  'sarah-chen': {
+    init:'SC', color:'#854F0B', name:'Sarah Chen', biz:'Bloom Studio', type:'Salon / Beauty', location:'Nashville, TN', years:'7 years open',
+    bio:'Sarah owns a boutique salon focused on color, bridal, and long-term client relationships. Her page highlights hiring needs, trusted referrals, and the customer experience her shop is known for.',
+    tags:['Bridal','Color specialist','Hiring','Client experience'],
+    stats:[['29','Connections'],['9','Referrals'],['31','Posts'],['4.9','Owner rating']],
+    details:[['Open to','Stylist referrals'],['Best intro','Wedding planners'],['Usually replies','Same day'],['Member since','2026']],
+    posts:[
+      ['Hiring','Looking for a licensed cosmetologist to join Bloom Studio as a booth renter.'],
+      ['Question','What deposit policy has actually reduced salon no-shows?']
+    ],
+    recommendations:[
+      ['Sarah gave me the best no-show policy script I have used.','Kim A., The Cut Collective'],
+      ['Her bridal referrals are always a perfect fit.','Maria L., Lola\'s Kitchen']
+    ]
+  },
+  'derek-walsh': {
+    init:'DW', color:'#533AB5', name:'Derek Walsh', biz:'Walsh Marketing Co.', type:'Marketing / Agency', location:'Brentwood, TN', years:'4 years open',
+    bio:'Derek helps local businesses get found online without overbuilding their marketing stack. His profile emphasizes useful resources, practical advice, and clear before-and-after results.',
+    tags:['Local SEO','Small budget marketing','Analytics','Web leads'],
+    stats:[['37','Connections'],['14','Referrals'],['40','Posts'],['4.7','Owner rating']],
+    details:[['Open to','Local SEO audits'],['Best intro','Service businesses'],['Usually replies','Same day'],['Member since','2026']],
+    posts:[
+      ['Resource','Wave accounting is free for invoicing and basic bookkeeping.'],
+      ['Win','Helped a service business double form leads without increasing ad spend.']
+    ],
+    recommendations:[
+      ['Derek made marketing feel understandable for the first time.','Ray K., Ray\'s Auto Shop'],
+      ['He focuses on what moves revenue, not vanity metrics.','Chris C., Cornerstone Consulting']
+    ]
+  },
+  'priya-joshi': {
+    init:'PJ', color:'#1C2B3A', name:'Priya Joshi', biz:'FitLife Studio', type:'Gym / Fitness', location:'Franklin, TN', years:'3 years open',
+    bio:'Priya runs a boutique fitness studio with small-group training and a strong member retention program. Her page is shaped around pricing, community events, and membership growth.',
+    tags:['Small-group training','Retention','Pricing','Fitness community'],
+    stats:[['25','Connections'],['7','Referrals'],['19','Posts'],['4.8','Owner rating']],
+    details:[['Open to','Corporate wellness'],['Best intro','Local employers'],['Usually replies','Next day'],['Member since','2026']],
+    posts:[
+      ['Struggle','Lost four members after a rate increase but the business math still works.'],
+      ['Question','What scripts do owners use to communicate price increases?']
+    ],
+    recommendations:[
+      ['Priya helped me think through memberships instead of one-off sales.','Marcus G., Iron & Oak Gym']
+    ]
+  },
+  'ben-torres': {
+    init:'BT', color:'#A32D2D', name:'Ben Torres', biz:'Torres & Sons Plumbing', type:'Contractor / Trades', location:'Nashville, TN', years:'16 years open',
+    bio:'Ben is a licensed master plumber and third-generation trades owner. His page foregrounds reliability, insurance knowledge, and referral-friendly commercial work.',
+    tags:['Licensed','Commercial work','Emergency repair','Referrals welcome'],
+    stats:[['44','Connections'],['21','Referrals'],['16','Posts'],['4.9','Owner rating']],
+    details:[['Open to','Light commercial'],['Best intro','Property managers'],['Usually replies','Within hours'],['Member since','2026']],
+    posts:[
+      ['Resource','An independent insurance broker saved us 22% on renewal.'],
+      ['Question','Who has a good system for tracking subcontractor certificates?']
+    ],
+    recommendations:[
+      ['Ben is calm, fast, and fair. I refer him without hesitation.','Ray K., Ray\'s Auto Shop']
+    ]
+  },
+  'chris-carter': {
+    init:'CC', color:'#1C2B3A', name:'Chris Carter', biz:'Cornerstone Consulting', type:'Consultant', location:'Brentwood, TN', years:'2.5 years open',
+    bio:'Chris helps small service businesses clean up operations, proposals, and recurring revenue. His profile is a good example of a consultant page with social proof and specific outcomes.',
+    tags:['Operations','Recurring revenue','Proposals','Service businesses'],
+    stats:[['31','Connections'],['10','Referrals'],['27','Posts'],['4.8','Owner rating']],
+    details:[['Open to','Retainer clients'],['Best intro','Growing service firms'],['Usually replies','Same day'],['Member since','2026']],
+    posts:[
+      ['Win','Landed my biggest retainer client yet, a $4k/month contract.'],
+      ['Question','What tools are people using for client proposals?']
+    ],
+    recommendations:[
+      ['Chris helped us turn messy operations into a repeatable system.','Derek W., Walsh Marketing Co.']
+    ]
+  }
+};
+
+function getInitials(name, fallback) {
+  if(!name) return fallback || '?';
+  return name.split(' ').filter(Boolean).slice(0,2).map(part=>part[0]).join('').toUpperCase();
+}
+
+function getMeProfile() {
+  const fallback = {
+    init:'?', color:'#D4842A', name:'Your Name', biz:'Your Business', type:'Small Business Owner', location:'Your City, State', years:'New member',
+    bio:'This is where your story shows up: what you run, who you serve, what kind of referrals help most, and what other owners should know before they reach out.',
+    tags:['Open to referrals','Local owner','Hiring soon','Peer support'],
+    stats:[['8','Connections'],['2','Referrals'],['5','Posts'],['New','Member status']],
+    details:[['Open to','Local introductions'],['Best intro','Owners nearby'],['Usually replies','Same day'],['Member since','2026']],
+    posts:[
+      ['Question','Looking for advice from owners who have already solved this next growth step.'],
+      ['Win','Joined MainStreet and started building a local owner network.']
+    ],
+    recommendations:[]
+  };
+  try {
+    const raw = localStorage.getItem('ms_user');
+    if(!raw) return fallback;
+    const data = JSON.parse(raw);
+    return {
+      ...fallback,
+      init:getInitials(data.fullname || data.bizname, '?'),
+      name:data.fullname || fallback.name,
+      biz:data.bizname || fallback.biz,
+      type:data.biztype || fallback.type,
+      location:data.city && data.state ? `${data.city}, ${data.state}` : fallback.location,
+      years:data.years ? `${data.years} in business` : fallback.years,
+      bio:data.bio || fallback.bio,
+      tags:[data.biztype || 'Small business','Local owner',data.employees ? `${data.employees} employees` : 'Growing team','Open to referrals'],
+      details:[['Open to','Local introductions'],['Best intro',data.biztype || 'Owners nearby'],['Usually replies','Same day'],['Member since','2026']]
+    };
+  } catch(error) {
+    return fallback;
+  }
+}
+
+function fallbackProfile(slug) {
+  const label = (slug || 'mainstreet-member').split('-').map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join(' ');
+  return {
+    init:getInitials(label,'MS'), color:'#1C2B3A', name:label, biz:'MainStreet Member', type:'Small Business Owner', location:'Nashville, TN', years:'Member',
+    bio:'This member profile is a placeholder for the prototype. It shows the same layout a real owner page would use once their business details, posts, and referrals are available.',
+    tags:['Local owner','Open to referrals','MainStreet member'],
+    stats:[['12','Connections'],['3','Referrals'],['8','Posts'],['New','Member status']],
+    details:[['Open to','Introductions'],['Best intro','Owners nearby'],['Usually replies','Same day'],['Member since','2026']],
+    posts:[['Post','Recent owner activity will show here.']],
+    recommendations:[]
+  };
+}
+
+function renderProfile() {
+  const params = new URLSearchParams(window.location.search);
+  const isMe = params.get('profile') === 'me' || params.get('person') === 'me';
+  const slug = params.get('person') || 'maria-lopez';
+  const profile = isMe ? getMeProfile() : (PROFILES[slug] || fallbackProfile(slug));
+
+  document.title = `${profile.name} | MainStreet`;
+  document.getElementById('mini-avatar').textContent = getMeProfile().init;
+  document.getElementById('profile-avatar').textContent = profile.init;
+  document.getElementById('profile-avatar').style.background = profile.color;
+  document.getElementById('profile-name').textContent = profile.name;
+  document.getElementById('profile-business').textContent = profile.biz;
+  document.getElementById('profile-meta').innerHTML = `${profile.type} &middot; ${profile.location} &middot; ${profile.years}`;
+  document.getElementById('profile-bio').textContent = profile.bio;
+  document.getElementById('profile-tags').innerHTML = profile.tags.map(tag=>`<span class="tag">${tag}</span>`).join('');
+
+  document.getElementById('profile-actions').innerHTML = isMe
+    ? `<a class="btn btn-primary" href="mainstreet_feed.html">View Feed</a><button class="btn btn-secondary" onclick="alert('Profile editing would open here in the full app.')">Edit Profile</button>`
+    : `<a class="btn btn-primary" href="Mainstreet_messaging Page.html">Message</a><button class="btn btn-secondary" onclick="this.textContent='Connected'">Connect</button><button class="btn btn-secondary" onclick="this.textContent='Referral Sent'">Send Referral</button>`;
+
+  document.getElementById('profile-activity').innerHTML = profile.posts.map(post=>`
+    <div class="activity-card">
+      <div class="activity-meta"><span class="activity-type">${post[0]}</span><span>Recent post</span></div>
+      <div class="activity-text">${post[1]}</div>
+      <div class="activity-stats">Likes 18 &middot; Comments 6 &middot; Saved by 3 owners</div>
+    </div>`).join('');
+
+  document.getElementById('profile-stats').innerHTML = profile.stats.map(stat=>`
+    <div class="stat"><div class="stat-value">${stat[0]}</div><div class="stat-label">${stat[1]}</div></div>`).join('');
+
+  document.getElementById('profile-details').innerHTML = profile.details.map(row=>`
+    <div class="detail-row"><span class="detail-label">${row[0]}</span><span class="detail-value">${row[1]}</span></div>`).join('');
+
+  document.getElementById('profile-recommendations').innerHTML = profile.recommendations.length
+    ? profile.recommendations.map(rec=>`
+      <div class="recommendation"><div class="recommendation-text">${rec[0]}</div><div class="recommendation-by">${rec[1]}</div></div>`).join('')
+    : `<div class="empty-note">Recommendations and referrals will appear here as your MainStreet relationships grow.</div>`;
+}
+
+renderProfile();
+</script>
+</body>
+</html>

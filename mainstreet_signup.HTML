@@ -1,0 +1,676 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+  .ms-wrap {
+    font-family: 'DM Sans', sans-serif;
+    background: #F7F3EC;
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+    color: #2C2416;
+  }
+
+  .ms-nav {
+    background: #1C2B3A;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ms-logo-mark {
+    width: 32px;
+    height: 32px;
+    background: #D4842A;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    color: #fff;
+    font-size: 16px;
+  }
+
+  .ms-logo-text {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    color: #F7F3EC;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+  }
+
+  .ms-logo-tag {
+    font-size: 11px;
+    color: #D4842A;
+    margin-left: 2px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ms-body {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  .ms-progress-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 2.5rem;
+    align-items: center;
+  }
+
+  .ms-progress-step {
+    flex: 1;
+    height: 4px;
+    background: #D9D1C4;
+    border-radius: 2px;
+    transition: background 0.4s ease;
+  }
+
+  .ms-progress-step.active {
+    background: #D4842A;
+  }
+
+  .ms-progress-label {
+    font-size: 12px;
+    color: #8A7B6B;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .ms-heading {
+    font-family: 'Lora', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: #1C2B3A;
+    margin: 0 0 0.4rem;
+    line-height: 1.3;
+  }
+
+  .ms-subhead {
+    font-size: 15px;
+    color: #6B5E50;
+    margin: 0 0 2rem;
+    line-height: 1.6;
+  }
+
+  .ms-field {
+    margin-bottom: 1.25rem;
+  }
+
+  .ms-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #4A3B2C;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+
+  .ms-input, .ms-select, .ms-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid #C9BFAF;
+    border-radius: 8px;
+    background: #FDFAF5;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: #2C2416;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .ms-input:focus, .ms-select:focus, .ms-textarea:focus {
+    border-color: #D4842A;
+    box-shadow: 0 0 0 3px rgba(212,132,42,0.12);
+  }
+
+  .ms-select-wrap {
+    position: relative;
+  }
+
+  .ms-select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8A7B6B;
+    pointer-events: none;
+    font-size: 13px;
+  }
+
+  .ms-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .ms-textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.5;
+  }
+
+  .ms-char-count {
+    font-size: 11px;
+    color: #A0917F;
+    text-align: right;
+    margin-top: 0.25rem;
+  }
+
+  .ms-divider {
+    border: none;
+    border-top: 1px solid #DDD5C8;
+    margin: 1.75rem 0;
+  }
+
+  .ms-section-label {
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    color: #8A7B6B;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .ms-btn {
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    background: #1C2B3A;
+    color: #F7F3EC;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+
+  .ms-btn:hover {
+    background: #243547;
+  }
+
+  .ms-btn:active {
+    transform: scale(0.99);
+  }
+
+  .ms-btn-amber {
+    background: #D4842A;
+  }
+
+  .ms-btn-amber:hover {
+    background: #C07520;
+  }
+
+  .ms-back-btn {
+    background: transparent;
+    color: #8A7B6B;
+    border: 1.5px solid #C9BFAF;
+    border-radius: 8px;
+    padding: 0.9rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+
+  .ms-back-btn:hover {
+    border-color: #8A7B6B;
+    color: #4A3B2C;
+  }
+
+  .ms-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 0.75rem;
+  }
+
+  .ms-error {
+    font-size: 12px;
+    color: #B04030;
+    margin-top: 0.3rem;
+    display: none;
+  }
+
+  .ms-step {
+    display: none;
+  }
+
+  .ms-step.visible {
+    display: block;
+    animation: fadeUp 0.35s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .ms-welcome {
+    text-align: center;
+    padding: 3rem 1rem;
+  }
+
+  .ms-welcome-icon {
+    width: 72px;
+    height: 72px;
+    background: #1C2B3A;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 32px;
+  }
+
+  .ms-welcome h2 {
+    font-family: 'Lora', serif;
+    font-size: 28px;
+    color: #1C2B3A;
+    margin: 0 0 0.5rem;
+  }
+
+  .ms-welcome p {
+    color: #6B5E50;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 0 0 0.5rem;
+  }
+
+  .ms-welcome-business {
+    display: inline-block;
+    background: #1C2B3A;
+    color: #F7F3EC;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    margin: 0.75rem 0 2rem;
+  }
+
+  .ms-perks {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.75rem;
+    margin: 1.5rem 0 2rem;
+    text-align: left;
+  }
+
+  .ms-perk {
+    background: #F0EAE0;
+    border-radius: 8px;
+    padding: 0.75rem;
+  }
+
+  .ms-perk-icon {
+    font-size: 20px;
+    margin-bottom: 0.3rem;
+  }
+
+  .ms-perk-text {
+    font-size: 12px;
+    color: #4A3B2C;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  .ms-signin-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 13px;
+    color: #8A7B6B;
+  }
+
+  .ms-signin-link a {
+    color: #D4842A;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .password-wrap {
+    position: relative;
+  }
+
+  .password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #8A7B6B;
+    font-size: 13px;
+    padding: 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .ms-strength {
+    display: flex;
+    gap: 4px;
+    margin-top: 0.4rem;
+  }
+
+  .ms-strength-bar {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: #D9D1C4;
+    transition: background 0.3s;
+  }
+
+  @media (max-width: 500px) {
+    .ms-row { grid-template-columns: 1fr; }
+    .ms-perks { grid-template-columns: 1fr; }
+    .ms-btn-row { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="ms-wrap">
+  <nav class="ms-nav">
+    <div class="ms-logo-mark">M</div>
+    <div>
+      <span class="ms-logo-text">MainStreet</span>
+      <span class="ms-logo-tag">for business owners</span>
+    </div>
+  </nav>
+
+  <div class="ms-body">
+    <div class="ms-progress-bar">
+      <div class="ms-progress-step active" id="prog1"></div>
+      <div class="ms-progress-step" id="prog2"></div>
+    </div>
+
+    <div id="step1" class="ms-step visible">
+      <p class="ms-progress-label">Step 1 of 2 — Your business</p>
+      <h1 class="ms-heading">Tell us about your business</h1>
+      <p class="ms-subhead">You'll connect with owners like you — same industry, same city, same stage.</p>
+
+      <div class="ms-field">
+        <label class="ms-label" for="fullname">Your full name</label>
+        <input class="ms-input" type="text" id="fullname" placeholder="Jane Smith" />
+        <span class="ms-error" id="err-fullname">Please enter your name</span>
+      </div>
+
+      <div class="ms-field">
+        <label class="ms-label" for="bizname">Business name</label>
+        <input class="ms-input" type="text" id="bizname" placeholder="Smith's Bakery" />
+        <span class="ms-error" id="err-bizname">Please enter your business name</span>
+      </div>
+
+      <div class="ms-field">
+        <label class="ms-label" for="biztype">Type of business</label>
+        <div class="ms-select-wrap">
+          <select class="ms-select" id="biztype">
+            <option value="">Select your industry...</option>
+            <option>Restaurant</option>
+            <option>Salon / Beauty</option>
+            <option>Retail</option>
+            <option>Contractor / Trades</option>
+            <option>Gym / Fitness</option>
+            <option>Marketing / Agency</option>
+            <option>Consultant</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <span class="ms-error" id="err-biztype">Please select your business type</span>
+      </div>
+
+      <div class="ms-row">
+        <div class="ms-field">
+          <label class="ms-label" for="city">City</label>
+          <input class="ms-input" type="text" id="city" placeholder="Nashville" />
+          <span class="ms-error" id="err-city">Required</span>
+        </div>
+        <div class="ms-field">
+          <label class="ms-label" for="state">State</label>
+          <div class="ms-select-wrap">
+            <select class="ms-select" id="state">
+              <option value="">State...</option>
+              <option>AL</option><option>AK</option><option>AZ</option><option>AR</option>
+              <option>CA</option><option>CO</option><option>CT</option><option>DE</option>
+              <option>FL</option><option>GA</option><option>HI</option><option>ID</option>
+              <option>IL</option><option>IN</option><option>IA</option><option>KS</option>
+              <option>KY</option><option>LA</option><option>ME</option><option>MD</option>
+              <option>MA</option><option>MI</option><option>MN</option><option>MS</option>
+              <option>MO</option><option>MT</option><option>NE</option><option>NV</option>
+              <option>NH</option><option>NJ</option><option>NM</option><option>NY</option>
+              <option>NC</option><option>ND</option><option>OH</option><option>OK</option>
+              <option>OR</option><option>PA</option><option>RI</option><option>SC</option>
+              <option>SD</option><option>TN</option><option>TX</option><option>UT</option>
+              <option>VT</option><option>VA</option><option>WA</option><option>WV</option>
+              <option>WI</option><option>WY</option>
+            </select>
+          </div>
+          <span class="ms-error" id="err-state">Required</span>
+        </div>
+      </div>
+
+      <div class="ms-row">
+        <div class="ms-field">
+          <label class="ms-label" for="employees">Team size</label>
+          <div class="ms-select-wrap">
+            <select class="ms-select" id="employees">
+              <option value="">Select...</option>
+              <option>Just me</option>
+              <option>2–5</option>
+              <option>6–10</option>
+              <option>11–20</option>
+            </select>
+          </div>
+          <span class="ms-error" id="err-employees">Required</span>
+        </div>
+        <div class="ms-field">
+          <label class="ms-label" for="years">Years in business</label>
+          <div class="ms-select-wrap">
+            <select class="ms-select" id="years">
+              <option value="">Select...</option>
+              <option>Less than 1 year</option>
+              <option>1–3 years</option>
+              <option>3–5 years</option>
+              <option>5+ years</option>
+            </select>
+          </div>
+          <span class="ms-error" id="err-years">Required</span>
+        </div>
+      </div>
+
+      <div class="ms-field">
+        <label class="ms-label" for="bio">One-line bio</label>
+        <textarea class="ms-textarea" id="bio" placeholder="We're a family-run bakery specialising in sourdough and custom cakes..." maxlength="120" rows="2"></textarea>
+        <div class="ms-char-count"><span id="bio-count">0</span> / 120</div>
+        <span class="ms-error" id="err-bio">Please write a short bio</span>
+      </div>
+
+      <button class="ms-btn ms-btn-amber" onclick="goStep2()">Continue →</button>
+
+      <p class="ms-signin-link">Already a member? <a href="#">Sign in</a></p>
+    </div>
+
+    <div id="step2" class="ms-step">
+      <p class="ms-progress-label">Step 2 of 2 — Your account</p>
+      <h1 class="ms-heading">Create your login</h1>
+      <p class="ms-subhead">Your profile is private by default. You control what others see.</p>
+
+      <div class="ms-field">
+        <label class="ms-label" for="email">Email address</label>
+        <input class="ms-input" type="email" id="email" placeholder="jane@smithsbakery.com" />
+        <span class="ms-error" id="err-email">Please enter a valid email</span>
+      </div>
+
+      <div class="ms-field">
+        <label class="ms-label" for="password">Password</label>
+        <div class="password-wrap">
+          <input class="ms-input" type="password" id="password" placeholder="At least 8 characters" oninput="checkStrength()" />
+          <button class="password-toggle" onclick="togglePass()" type="button">Show</button>
+        </div>
+        <div class="ms-strength">
+          <div class="ms-strength-bar" id="s1"></div>
+          <div class="ms-strength-bar" id="s2"></div>
+          <div class="ms-strength-bar" id="s3"></div>
+          <div class="ms-strength-bar" id="s4"></div>
+        </div>
+        <span class="ms-error" id="err-password">Password must be at least 8 characters</span>
+      </div>
+
+      <div class="ms-field">
+        <label class="ms-label" for="password2">Confirm password</label>
+        <div class="password-wrap">
+          <input class="ms-input" type="password" id="password2" placeholder="Re-enter password" />
+        </div>
+        <span class="ms-error" id="err-password2">Passwords do not match</span>
+      </div>
+
+      <hr class="ms-divider" />
+
+      <p class="ms-section-label">What you're joining</p>
+      <div class="ms-perks">
+        <div class="ms-perk">
+          <div class="ms-perk-icon">🏘️</div>
+          <div class="ms-perk-text">Your local circle of nearby owners</div>
+        </div>
+        <div class="ms-perk">
+          <div class="ms-perk-icon">💬</div>
+          <div class="ms-perk-text">My Circle — real talk, no fluff</div>
+        </div>
+        <div class="ms-perk">
+          <div class="ms-perk-icon">📋</div>
+          <div class="ms-perk-text">Peer-reviewed Growth Partners directory</div>
+        </div>
+      </div>
+
+      <div class="ms-btn-row">
+        <button class="ms-back-btn" onclick="goStep1()">← Back</button>
+        <button class="ms-btn ms-btn-amber" onclick="submitForm()">Join MainStreet</button>
+      </div>
+    </div>
+
+    <div id="step3" class="ms-step">
+      <div class="ms-welcome">
+        <div class="ms-welcome-icon">🏪</div>
+        <h2>Welcome to MainStreet</h2>
+        <p>You're in. Here's your community:</p>
+        <div class="ms-welcome-business" id="welcome-bizname">Smith's Bakery</div>
+        <p style="font-size:14px; color:#8A7B6B; margin-bottom:0.25rem;">📍 <span id="welcome-location">Nashville, TN</span></p>
+        <p style="font-size:14px; color:#8A7B6B; margin-bottom:2rem;">🏷️ <span id="welcome-type">Restaurant</span> &nbsp;·&nbsp; <span id="welcome-employees">2–5 employees</span></p>
+        <button class="ms-btn ms-btn-amber" onclick="goFeed()" style="max-width:300px; margin:0 auto; display:block;">Go to My Feed →</button>
+        <p style="font-size:12px; color:#A0917F; margin-top:1.5rem;">Your profile is saved. You can update it anytime from settings.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const bio = document.getElementById('bio');
+  bio.addEventListener('input', () => {
+    document.getElementById('bio-count').textContent = bio.value.length;
+  });
+
+  function showErr(id, show) {
+    const el = document.getElementById('err-' + id);
+    if (el) el.style.display = show ? 'block' : 'none';
+  }
+
+  function val(id) {
+    return document.getElementById(id).value.trim();
+  }
+
+  function goStep2() {
+    let ok = true;
+    if (!val('fullname')) { showErr('fullname', true); ok = false; } else showErr('fullname', false);
+    if (!val('bizname')) { showErr('bizname', true); ok = false; } else showErr('bizname', false);
+    if (!val('biztype')) { showErr('biztype', true); ok = false; } else showErr('biztype', false);
+    if (!val('city')) { showErr('city', true); ok = false; } else showErr('city', false);
+    if (!val('state')) { showErr('state', true); ok = false; } else showErr('state', false);
+    if (!val('employees')) { showErr('employees', true); ok = false; } else showErr('employees', false);
+    if (!val('years')) { showErr('years', true); ok = false; } else showErr('years', false);
+    if (!val('bio')) { showErr('bio', true); ok = false; } else showErr('bio', false);
+    if (!ok) return;
+
+    document.getElementById('step1').classList.remove('visible');
+    document.getElementById('step2').classList.add('visible');
+    document.getElementById('prog2').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function goStep1() {
+    document.getElementById('step2').classList.remove('visible');
+    document.getElementById('step1').classList.add('visible');
+    document.getElementById('prog2').classList.remove('active');
+  }
+
+  function checkStrength() {
+    const p = document.getElementById('password').value;
+    const bars = [document.getElementById('s1'), document.getElementById('s2'), document.getElementById('s3'), document.getElementById('s4')];
+    let score = 0;
+    if (p.length >= 8) score++;
+    if (/[A-Z]/.test(p)) score++;
+    if (/[0-9]/.test(p)) score++;
+    if (/[^A-Za-z0-9]/.test(p)) score++;
+    const colors = ['#E24B4A', '#EF9F27', '#D4842A', '#3B6D11'];
+    bars.forEach((b, i) => {
+      b.style.background = i < score ? colors[Math.min(score - 1, 3)] : '#D9D1C4';
+    });
+  }
+
+  function togglePass() {
+    const p = document.getElementById('password');
+    const btn = p.nextElementSibling;
+    if (p.type === 'password') { p.type = 'text'; btn.textContent = 'Hide'; }
+    else { p.type = 'password'; btn.textContent = 'Show'; }
+  }
+
+  function submitForm() {
+    const email = val('email');
+    const pw = document.getElementById('password').value;
+    const pw2 = document.getElementById('password2').value;
+    let ok = true;
+
+    if (!email || !email.includes('@')) { showErr('email', true); ok = false; } else showErr('email', false);
+    if (pw.length < 8) { showErr('password', true); ok = false; } else showErr('password', false);
+    if (pw !== pw2) { showErr('password2', true); ok = false; } else showErr('password2', false);
+    if (!ok) return;
+
+    const data = {
+      fullname: val('fullname'),
+      bizname: val('bizname'),
+      biztype: val('biztype'),
+      city: val('city'),
+      state: val('state'),
+      employees: val('employees'),
+      years: val('years'),
+      bio: val('bio'),
+      email: email
+    };
+    localStorage.setItem('ms_user', JSON.stringify(data));
+
+    document.getElementById('welcome-bizname').textContent = data.bizname;
+    document.getElementById('welcome-location').textContent = data.city + ', ' + data.state;
+    document.getElementById('welcome-type').textContent = data.biztype;
+    document.getElementById('welcome-employees').textContent = data.employees + ' employees';
+
+    document.getElementById('step2').classList.remove('visible');
+    document.getElementById('step3').classList.add('visible');
+    document.getElementById('prog1').style.background = '#1C2B3A';
+    document.getElementById('prog2').style.background = '#1C2B3A';
+  }
+
+  function goFeed() {
+    window.location.href = 'mainstreet_feed.html';
+  }
+</script>
