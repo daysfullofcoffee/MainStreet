@@ -387,6 +387,13 @@ if(!localStorage.getItem('mainstreetUserName')){
 const currentUser =
   localStorage.getItem('mainstreetUserName');
 
+try {
+  const currentMainStreetUser = JSON.parse(localStorage.getItem('ms_user') || '{}');
+  if (currentMainStreetUser.accountType === 'mainstreet_user') {
+    window.location.href = 'walk_mainstreet.html';
+  }
+} catch(e) {}
+
 const app =
   document.getElementById('app');
 

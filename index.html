@@ -116,11 +116,12 @@
       <span class="brand-text">MainStreet</span>
     </a>
     <nav class="prototype-nav" aria-label="Prototype screens">
-      <a class="active" href="mainstreet_signup.HTML" target="mainstage" data-screen="signup">Sign up</a>
-      <a href="mainstreet_feed.html" target="mainstage" data-screen="feed">Feed</a>
-      <a href="mainstreet_circle.html" target="mainstage" data-screen="circle">Local Circle</a>
-      <a href="Mainstreet_Recomendation.html" target="mainstage" data-screen="directory">Growth Partners</a>
-      <a href="Mainstreet_messaging Page.html" target="mainstage" data-screen="messages">Messages</a>
+      <a class="active" href="mainstreet_signup.HTML" target="mainstage" data-screen="signup" data-roles="guest">Sign up</a>
+      <a href="walk_mainstreet.html" target="mainstage" data-screen="walk" data-roles="all">Walk Down MainStreet</a>
+      <a href="mainstreet_feed.html" target="mainstage" data-screen="feed" data-roles="business_owner,growth_partner">Feed</a>
+      <a href="mainstreet_circle.html" target="mainstage" data-screen="circle" data-roles="business_owner,growth_partner">Local Circle</a>
+      <a href="Mainstreet_Recomendation.html" target="mainstage" data-screen="directory" data-roles="business_owner,growth_partner">Growth Partners</a>
+      <a href="Mainstreet_messaging Page.html" target="mainstage" data-screen="messages" data-roles="business_owner,growth_partner">Messages</a>
     </nav>
   </header>
 
@@ -132,8 +133,25 @@
   const links = Array.from(document.querySelectorAll('[data-screen]'));
   const frame = document.getElementById('mainstage');
 
+  function currentAccountType() {
+    try {
+      return JSON.parse(localStorage.getItem('ms_user') || '{}').accountType || '';
+    } catch (error) {
+      return '';
+    }
+  }
+
   function setActive(screen) {
     links.forEach(link => link.classList.toggle('active', link.dataset.screen === screen));
+  }
+
+  function applyAccess() {
+    const accountType = currentAccountType();
+    links.forEach(link => {
+      const roles = link.dataset.roles || 'all';
+      const allowed = roles === 'all' || (roles === 'guest' && !accountType) || (!accountType && roles !== 'guest') || roles.split(',').includes(accountType);
+      link.style.display = allowed ? '' : 'none';
+    });
   }
 
   links.forEach(link => {
@@ -142,9 +160,11 @@
 
   frame.addEventListener('load', () => {
     try {
+      applyAccess();
       const file = frame.contentWindow.location.pathname.toLowerCase();
       const hash = frame.contentWindow.location.hash;
       if (file.endsWith('mainstreet_signup.html')) setActive('signup');
+      else if (file.endsWith('walk_mainstreet.html')) setActive('walk');
       else if (file.endsWith('mainstreet_feed.html')) setActive('feed');
       else if (file.endsWith('mainstreet_circle.html') && hash === '#room') setActive('room');
       else if (file.endsWith('mainstreet_circle.html')) setActive('circle');
@@ -154,6 +174,15 @@
       // Some browsers limit iframe location reads on file:// pages.
     }
   });
+
+  applyAccess();
+  if (currentAccountType() === 'mainstreet_user') {
+    frame.src = 'walk_mainstreet.html';
+    setActive('walk');
+  } else if (['business_owner','growth_partner'].includes(currentAccountType())) {
+    frame.src = 'mainstreet_feed.html';
+    setActive('feed');
+  }
 </script>
 </body>
 </html>

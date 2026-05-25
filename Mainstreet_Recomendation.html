@@ -782,6 +782,12 @@ body{
 </div>
 
 <script>
+try {
+  const currentUser = JSON.parse(localStorage.getItem('ms_user') || '{}');
+  if (currentUser.accountType === 'mainstreet_user') {
+    window.location.href = 'walk_mainstreet.html';
+  }
+} catch(e) {}
 
 const searchInput =
   document.getElementById('searchInput');

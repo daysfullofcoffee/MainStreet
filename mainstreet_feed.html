@@ -240,6 +240,7 @@ body{font-family:'DM Sans',sans-serif;background:#F7F3EC;color:#2C2416;min-heigh
 
 <script>
 const NAV_LINKS = [
+  {icon:'ti-building-store',label:'Walk Down MainStreet',active:false,href:'walk_mainstreet.html'},
   {icon:'ti-layout-dashboard',label:'Feed',active:true,href:'mainstreet_feed.html'},
   {icon:'ti-map-pin',label:'Local Circle',badge:null,href:'mainstreet_circle.html'},
   {icon:'ti-book',label:'Growth Partners',badge:null,href:'Mainstreet_Recomendation.html'},
@@ -250,7 +251,7 @@ const NEARBY = [
   {init:'RK',col:'#185FA5',slug:'ray-kim',name:'Ray Kim',biz:'Ray\'s Auto Shop',type:'Contractor / Trades',loc:'0.3 mi away'},
   {init:'ML',col:'#3B6D11',slug:'maria-lopez',name:'Maria Lopez',biz:'Lola\'s Kitchen',type:'Restaurant',loc:'0.6 mi away'},
   {init:'SC',col:'#854F0B',slug:'sarah-chen',name:'Sarah Chen',biz:'Bloom Studio',type:'Salon / Beauty',loc:'1.1 mi away'},
-  {init:'DW',col:'#533AB5',slug:'derek-walsh',name:'Derek Walsh',biz:'Walsh Marketing',type:'Marketing / Agency',loc:'1.4 mi away'},
+  {init:'AB',col:'#D4842A',slug:'ava-brooks',name:'Ava Brooks',biz:'Main & Vine Market',type:'Retail',loc:'1.4 mi away'},
 ];
 
 const TRENDING = [
@@ -283,6 +284,10 @@ function init() {
     const raw = localStorage.getItem('ms_user');
     if (raw) {
       const d = JSON.parse(raw);
+      if (d.accountType === 'mainstreet_user') {
+        window.location.href = 'walk_mainstreet.html';
+        return;
+      }
       const parts = (d.fullname||'').trim().split(' ');
       user.init = ((parts[0]||'')[0]||(d.bizname||'?')[0]).toUpperCase();
       user.name = d.fullname || d.bizname || 'You';

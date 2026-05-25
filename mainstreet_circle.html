@@ -233,7 +233,7 @@ const LOCAL_MEMBERS = [
   {init:'RK',av:'#185FA5',slug:'ray-kim',name:'Ray Kim',biz:"Ray's Auto Shop",type:'Contractor / Trades',dist:'0.3 mi',bio:'Second-generation mechanic serving Nashville for 12 years. Specialise in European vehicles and fleet maintenance.',connected:false,referred:false},
   {init:'ML',av:'#3B6D11',slug:'maria-lopez',name:'Maria Lopez',biz:"Lola's Kitchen",type:'Restaurant',dist:'0.6 mi',bio:'Family-run Mexican restaurant open since 2019. We cater events and offer cooking classes on weekends.',connected:false,referred:false},
   {init:'SC',av:'#854F0B',slug:'sarah-chen',name:'Sarah Chen',biz:'Bloom Studio',type:'Salon / Beauty',dist:'1.1 mi',bio:'Boutique salon focused on colour and bridal. We believe every client deserves to feel like themselves, just better.',connected:false,referred:false},
-  {init:'DW',av:'#533AB5',slug:'derek-walsh',name:'Derek Walsh',biz:'Walsh Marketing Co.',type:'Marketing / Agency',dist:'1.4 mi',bio:'Small business marketing specialist. We help local businesses get found online without blowing their budget.',connected:false,referred:false},
+  {init:'AB',av:'#D4842A',slug:'ava-brooks',name:'Ava Brooks',biz:'Main & Vine Market',type:'Retail',dist:'1.4 mi',bio:'Curated local market with small-batch pantry goods, gifts, and weekend tasting events from nearby makers.',connected:false,referred:false},
   {init:'PJ',av:'#1C2B3A',slug:'priya-joshi',name:'Priya Joshi',biz:'FitLife Studio',type:'Gym / Fitness',dist:'1.8 mi',bio:'Boutique fitness studio offering small-group training. We cap classes at 10 so every member gets real coaching.',connected:false,referred:false},
   {init:'BT',av:'#A32D2D',slug:'ben-torres',name:'Ben Torres',biz:'Torres & Sons Plumbing',type:'Contractor / Trades',dist:'2.1 mi',bio:'Licensed master plumber, 3rd generation. Residential and light commercial. No job too small.',connected:false,referred:false},
 ];
@@ -244,7 +244,7 @@ const EVENTS = [
   {emoji:'🤝',name:'Monthly Networking Lunch',date:'Fri, Jun 6 · 12:00 PM',loc:'Dozen Bakery, 12th Ave S',going:false},
 ];
 
-const TYPE_FILTERS = ['All','Restaurant','Salon / Beauty','Retail','Contractor / Trades','Gym / Fitness','Marketing / Agency','Consultant'];
+const TYPE_FILTERS = ['All','Restaurant','Salon / Beauty','Retail','Contractor / Trades','Gym / Fitness'];
 
 const ROOM_DATA = {
   'Restaurant':{emoji:'🍽️',name:'Restaurant Owners Room',members:38,active:12,resources:[
@@ -302,13 +302,13 @@ const ROOM_DATA = {
 const ONLINE_MEMBERS = [
   {init:'ML',av:'#3B6D11',slug:'maria-lopez',name:'Maria L.',loc:'Nashville'},
   {init:'RK',av:'#185FA5',slug:'ray-kim',name:'Ray K.',loc:'Nashville'},
-  {init:'DW',av:'#533AB5',slug:'derek-walsh',name:'Derek W.',loc:'Brentwood'},
+  {init:'AB',av:'#D4842A',slug:'ava-brooks',name:'Ava B.',loc:'Nashville'},
 ];
 const ALL_MEMBERS = [
   {init:'SC',av:'#854F0B',slug:'sarah-chen',name:'Sarah C.',loc:'Nashville'},
   {init:'PJ',av:'#1C2B3A',slug:'priya-joshi',name:'Priya J.',loc:'Franklin'},
   {init:'BT',av:'#A32D2D',slug:'ben-torres',name:'Ben T.',loc:'Nashville'},
-  {init:'KC',av:'#533AB5',slug:'kevin-carter',name:'Kevin C.',loc:'Antioch'},
+  {init:'AB',av:'#D4842A',slug:'ava-brooks',name:'Ava B.',loc:'Nashville'},
 ];
 
 let user = {init:'?',name:'You',biz:'Your Business',type:'',city:''};
@@ -326,9 +326,9 @@ const PROFILE_LOOKUP = {
   "Sarah C.": "sarah-chen",
   "Sarah Chen": "sarah-chen",
   "Bloom Studio": "sarah-chen",
-  "Derek W.": "derek-walsh",
-  "Derek Walsh": "derek-walsh",
-  "Walsh Marketing Co.": "derek-walsh",
+  "Ava B.": "ava-brooks",
+  "Ava Brooks": "ava-brooks",
+  "Main & Vine Market": "ava-brooks",
   "Priya J.": "priya-joshi",
   "Priya Joshi": "priya-joshi",
   "Ben T.": "ben-torres",
@@ -348,6 +348,10 @@ function init() {
     const raw = localStorage.getItem('ms_user');
     if(raw) {
       const d = JSON.parse(raw);
+      if (d.accountType === 'mainstreet_user') {
+        window.location.href = 'walk_mainstreet.html';
+        return;
+      }
       const parts = (d.fullname||'').trim().split(' ');
       user.init = ((parts[0]||'')[0]||(d.bizname||'?')[0]).toUpperCase();
       user.name = d.fullname || d.bizname || 'You';

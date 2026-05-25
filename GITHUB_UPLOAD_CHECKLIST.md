@@ -11,6 +11,7 @@ Upload these files to the root of your GitHub repository:
 - `README.md`
 - `GITHUB_UPLOAD_CHECKLIST.md`
 - `index.html`
+- `walk_mainstreet.html`
 - `mainstreet_feed.html`
 - `mainstreet_circle.html`
 - `Mainstreet_Recomendation.html`

@@ -75,10 +75,11 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#F7F3EC;color:#2C2416;min
     <span class="ms-logo-text">MainStreet</span>
   </a>
   <div class="ms-nav-links">
-    <a class="ms-nav-pill" href="mainstreet_feed.html">Feed</a>
-    <a class="ms-nav-pill" href="mainstreet_circle.html">Local Circle</a>
-    <a class="ms-nav-pill" href="Mainstreet_Recomendation.html">Growth Partners</a>
-    <a class="ms-nav-pill" href="Mainstreet_messaging Page.html">Messages</a>
+    <a class="ms-nav-pill" href="walk_mainstreet.html" data-roles="all">Walk Down MainStreet</a>
+    <a class="ms-nav-pill" href="mainstreet_feed.html" data-roles="business_owner,growth_partner">Feed</a>
+    <a class="ms-nav-pill" href="mainstreet_circle.html" data-roles="business_owner,growth_partner">Local Circle</a>
+    <a class="ms-nav-pill" href="Mainstreet_Recomendation.html" data-roles="business_owner,growth_partner">Growth Partners</a>
+    <a class="ms-nav-pill" href="Mainstreet_messaging Page.html" data-roles="business_owner,growth_partner">Messages</a>
   </div>
   <a class="ms-avatar-mini active" id="mini-avatar" href="profile.html?profile=me">?</a>
 </nav>
@@ -133,7 +134,7 @@ body{font-family:'DM Sans',Arial,sans-serif;background:#F7F3EC;color:#2C2416;min
 <script>
 const PROFILES = {
   'maria-lopez': {
-    init:'ML', color:'#3B6D11', name:'Maria Lopez', biz:"Lola's Kitchen", type:'Restaurant', location:'Nashville, TN', years:'5 years open',
+    init:'ML', color:'#3B6D11', kind:'business_owner', storeSlug:'maria-lopez', name:'Maria Lopez', biz:"Lola's Kitchen", type:'Restaurant', location:'Nashville, TN', years:'5 years open',
     bio:'Maria runs a family-owned Mexican restaurant focused on weekly menus, catering, and weekend cooking classes. She shares practical restaurant lessons about margins, staffing, and local partnerships.',
     tags:['Catering','Family business','Weekly menu','Restaurant ops'],
     stats:[['34','Connections'],['12','Referrals'],['48','Posts'],['4.9','Owner rating']],
@@ -148,7 +149,7 @@ const PROFILES = {
     ]
   },
   'ray-kim': {
-    init:'RK', color:'#185FA5', name:'Ray Kim', biz:"Ray's Auto Shop", type:'Contractor / Trades', location:'Nashville, TN', years:'12 years open',
+    init:'RK', color:'#185FA5', kind:'business_owner', storeSlug:'ray-kim', name:'Ray Kim', biz:"Ray's Auto Shop", type:'Contractor / Trades', location:'Nashville, TN', years:'12 years open',
     bio:'Ray is a second-generation mechanic specializing in European vehicles and fleet maintenance. His profile is built around trust signals: referrals, response time, certifications, and community reputation.',
     tags:['Fleet maintenance','European vehicles','Referrals welcome','Licensed'],
     stats:[['41','Connections'],['18','Referrals'],['22','Posts'],['4.8','Owner rating']],
@@ -163,7 +164,7 @@ const PROFILES = {
     ]
   },
   'sarah-chen': {
-    init:'SC', color:'#854F0B', name:'Sarah Chen', biz:'Bloom Studio', type:'Salon / Beauty', location:'Nashville, TN', years:'7 years open',
+    init:'SC', color:'#854F0B', kind:'business_owner', storeSlug:'sarah-chen', name:'Sarah Chen', biz:'Bloom Studio', type:'Salon / Beauty', location:'Nashville, TN', years:'7 years open',
     bio:'Sarah owns a boutique salon focused on color, bridal, and long-term client relationships. Her page highlights hiring needs, trusted referrals, and the customer experience her shop is known for.',
     tags:['Bridal','Color specialist','Hiring','Client experience'],
     stats:[['29','Connections'],['9','Referrals'],['31','Posts'],['4.9','Owner rating']],
@@ -178,7 +179,7 @@ const PROFILES = {
     ]
   },
   'derek-walsh': {
-    init:'DW', color:'#533AB5', name:'Derek Walsh', biz:'Walsh Marketing Co.', type:'Marketing / Agency', location:'Brentwood, TN', years:'4 years open',
+    init:'DW', color:'#533AB5', kind:'growth_partner', name:'Derek Walsh', biz:'Walsh Marketing Co.', type:'Marketing / Agency', location:'Brentwood, TN', years:'4 years open',
     bio:'Derek helps local businesses get found online without overbuilding their marketing stack. His profile emphasizes useful resources, practical advice, and clear before-and-after results.',
     tags:['Local SEO','Small budget marketing','Analytics','Web leads'],
     stats:[['37','Connections'],['14','Referrals'],['40','Posts'],['4.7','Owner rating']],
@@ -193,7 +194,7 @@ const PROFILES = {
     ]
   },
   'priya-joshi': {
-    init:'PJ', color:'#1C2B3A', name:'Priya Joshi', biz:'FitLife Studio', type:'Gym / Fitness', location:'Franklin, TN', years:'3 years open',
+    init:'PJ', color:'#1C2B3A', kind:'business_owner', storeSlug:'priya-joshi', name:'Priya Joshi', biz:'FitLife Studio', type:'Gym / Fitness', location:'Franklin, TN', years:'3 years open',
     bio:'Priya runs a boutique fitness studio with small-group training and a strong member retention program. Her page is shaped around pricing, community events, and membership growth.',
     tags:['Small-group training','Retention','Pricing','Fitness community'],
     stats:[['25','Connections'],['7','Referrals'],['19','Posts'],['4.8','Owner rating']],
@@ -207,7 +208,7 @@ const PROFILES = {
     ]
   },
   'ben-torres': {
-    init:'BT', color:'#A32D2D', name:'Ben Torres', biz:'Torres & Sons Plumbing', type:'Contractor / Trades', location:'Nashville, TN', years:'16 years open',
+    init:'BT', color:'#A32D2D', kind:'business_owner', storeSlug:'ben-torres', name:'Ben Torres', biz:'Torres & Sons Plumbing', type:'Contractor / Trades', location:'Nashville, TN', years:'16 years open',
     bio:'Ben is a licensed master plumber and third-generation trades owner. His page foregrounds reliability, insurance knowledge, and referral-friendly commercial work.',
     tags:['Licensed','Commercial work','Emergency repair','Referrals welcome'],
     stats:[['44','Connections'],['21','Referrals'],['16','Posts'],['4.9','Owner rating']],
@@ -220,8 +221,22 @@ const PROFILES = {
       ['Ben is calm, fast, and fair. I refer him without hesitation.','Ray K., Ray\'s Auto Shop']
     ]
   },
+  'ava-brooks': {
+    init:'AB', color:'#D4842A', kind:'business_owner', storeSlug:'ava-brooks', name:'Ava Brooks', biz:'Main & Vine Market', type:'Retail', location:'Nashville, TN', years:'4 years open',
+    bio:'Ava runs a local market with small-batch pantry goods, handmade gifts, and weekend tasting events. Her storefront is built for browsing and discovering nearby makers.',
+    tags:['Retail','Local goods','Gift boxes','Weekend events'],
+    stats:[['28','Connections'],['11','Referrals'],['24','Posts'],['4.9','Owner rating']],
+    details:[['Open to','Local maker partnerships'],['Best intro','Gift buyers'],['Usually replies','Same day'],['Member since','2026']],
+    posts:[
+      ['Resource','Shared a checklist for building seasonal gift boxes with local makers.'],
+      ['Win','Weekend tasting events are now our best source of repeat customers.']
+    ],
+    recommendations:[
+      ['Ava has the best eye for local products that customers actually pick up.','Maria L., Lola\'s Kitchen']
+    ]
+  },
   'chris-carter': {
-    init:'CC', color:'#1C2B3A', name:'Chris Carter', biz:'Cornerstone Consulting', type:'Consultant', location:'Brentwood, TN', years:'2.5 years open',
+    init:'CC', color:'#1C2B3A', kind:'growth_partner', name:'Chris Carter', biz:'Cornerstone Consulting', type:'Consultant', location:'Brentwood, TN', years:'2.5 years open',
     bio:'Chris helps small service businesses clean up operations, proposals, and recurring revenue. His profile is a good example of a consultant page with social proof and specific outcomes.',
     tags:['Operations','Recurring revenue','Proposals','Service businesses'],
     stats:[['31','Connections'],['10','Referrals'],['27','Posts'],['4.8','Owner rating']],
@@ -243,7 +258,7 @@ function getInitials(name, fallback) {
 
 function getMeProfile() {
   const fallback = {
-    init:'?', color:'#D4842A', name:'Your Name', biz:'Your Business', type:'Small Business Owner', location:'Your City, State', years:'New member',
+    init:'?', color:'#D4842A', kind:'mainstreet_user', name:'Your Name', biz:'Your Business', type:'Small Business Owner', location:'Your City, State', years:'New member',
     bio:'This is where your story shows up: what you run, who you serve, what kind of referrals help most, and what other owners should know before they reach out.',
     tags:['Open to referrals','Local owner','Hiring soon','Peer support'],
     stats:[['8','Connections'],['2','Referrals'],['5','Posts'],['New','Member status']],
@@ -260,6 +275,8 @@ function getMeProfile() {
     const data = JSON.parse(raw);
     return {
       ...fallback,
+      kind:data.accountType || fallback.kind,
+      storeSlug:data.accountType === 'business_owner' ? 'me' : '',
       init:getInitials(data.fullname || data.bizname, '?'),
       name:data.fullname || fallback.name,
       biz:data.bizname || fallback.biz,
@@ -278,7 +295,7 @@ function getMeProfile() {
 function fallbackProfile(slug) {
   const label = (slug || 'mainstreet-member').split('-').map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join(' ');
   return {
-    init:getInitials(label,'MS'), color:'#1C2B3A', name:label, biz:'MainStreet Member', type:'Small Business Owner', location:'Nashville, TN', years:'Member',
+    init:getInitials(label,'MS'), color:'#1C2B3A', kind:'mainstreet_user', name:label, biz:'MainStreet Member', type:'Small Business Owner', location:'Nashville, TN', years:'Member',
     bio:'This member profile is a placeholder for the prototype. It shows the same layout a real owner page would use once their business details, posts, and referrals are available.',
     tags:['Local owner','Open to referrals','MainStreet member'],
     stats:[['12','Connections'],['3','Referrals'],['8','Posts'],['New','Member status']],
@@ -293,9 +310,11 @@ function renderProfile() {
   const isMe = params.get('profile') === 'me' || params.get('person') === 'me';
   const slug = params.get('person') || 'maria-lopez';
   const profile = isMe ? getMeProfile() : (PROFILES[slug] || fallbackProfile(slug));
+  const me = getMeProfile();
+  const canVisitStorefront = profile.kind === 'business_owner';
 
   document.title = `${profile.name} | MainStreet`;
-  document.getElementById('mini-avatar').textContent = getMeProfile().init;
+  document.getElementById('mini-avatar').textContent = me.init;
   document.getElementById('profile-avatar').textContent = profile.init;
   document.getElementById('profile-avatar').style.background = profile.color;
   document.getElementById('profile-name').textContent = profile.name;
@@ -304,9 +323,12 @@ function renderProfile() {
   document.getElementById('profile-bio').textContent = profile.bio;
   document.getElementById('profile-tags').innerHTML = profile.tags.map(tag=>`<span class="tag">${tag}</span>`).join('');
 
+  const storefrontButton = canVisitStorefront
+    ? `<a class="btn btn-primary" href="walk_mainstreet.html?store=${profile.storeSlug || slug}">Visit Storefront</a>`
+    : '';
   document.getElementById('profile-actions').innerHTML = isMe
-    ? `<a class="btn btn-primary" href="mainstreet_feed.html">View Feed</a><button class="btn btn-secondary" onclick="alert('Profile editing would open here in the full app.')">Edit Profile</button>`
-    : `<a class="btn btn-primary" href="Mainstreet_messaging Page.html">Message</a><button class="btn btn-secondary" onclick="this.textContent='Connected'">Connect</button><button class="btn btn-secondary" onclick="this.textContent='Referral Sent'">Send Referral</button>`;
+    ? `${storefrontButton}<a class="btn btn-secondary" href="${profile.kind === 'mainstreet_user' ? 'walk_mainstreet.html' : 'mainstreet_feed.html'}">${profile.kind === 'mainstreet_user' ? 'Walk MainStreet' : 'View Feed'}</a><button class="btn btn-secondary" onclick="alert('Profile editing would open here in the full app.')">Edit Profile</button>`
+    : `${storefrontButton}<a class="btn btn-secondary" href="Mainstreet_messaging Page.html">Message</a><button class="btn btn-secondary" onclick="this.textContent='Connected'">Connect</button><button class="btn btn-secondary" onclick="this.textContent='Referral Sent'">Send Referral</button>`;
 
   document.getElementById('profile-activity').innerHTML = profile.posts.map(post=>`
     <div class="activity-card">
@@ -327,6 +349,15 @@ function renderProfile() {
     : `<div class="empty-note">Recommendations and referrals will appear here as your MainStreet relationships grow.</div>`;
 }
 
+function applyAccess() {
+  const accountType = getMeProfile().kind || '';
+  document.querySelectorAll('[data-roles]').forEach(link => {
+    const roles = link.dataset.roles;
+    link.style.display = roles === 'all' || !accountType || roles.split(',').includes(accountType) ? '' : 'none';
+  });
+}
+
+applyAccess();
 renderProfile();
 </script>
 </body>

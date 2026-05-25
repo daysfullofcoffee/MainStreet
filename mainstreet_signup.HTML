@@ -374,6 +374,60 @@
     transition: background 0.3s;
   }
 
+  .ms-account-grid {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0.75rem 0 1.5rem;
+  }
+
+  .ms-account-card {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid #D9D1C4;
+    background: #FDFAF5;
+    border-radius: 10px;
+    padding: 1rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+
+  .ms-account-card:hover {
+    border-color: #D4842A;
+    background: #FFF9F0;
+  }
+
+  .ms-account-card.selected {
+    border-color: #D4842A;
+    background: #FDF3E6;
+    box-shadow: 0 0 0 3px rgba(212,132,42,0.12);
+  }
+
+  .ms-account-kicker {
+    display: block;
+    font-size: 11px;
+    color: #D4842A;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .ms-account-title {
+    display: block;
+    color: #1C2B3A;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 0.25rem;
+  }
+
+  .ms-account-desc {
+    display: block;
+    color: #6B5E50;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
   @media (max-width: 500px) {
     .ms-row { grid-template-columns: 1fr; }
     .ms-perks { grid-template-columns: 1fr; }
@@ -386,7 +440,7 @@
     <div class="ms-logo-mark">M</div>
     <div>
       <span class="ms-logo-text">MainStreet</span>
-      <span class="ms-logo-tag">for business owners</span>
+      <span class="ms-logo-tag">for local commerce</span>
     </div>
   </nav>
 
@@ -397,38 +451,36 @@
     </div>
 
     <div id="step1" class="ms-step visible">
-      <p class="ms-progress-label">Step 1 of 2 — Your business</p>
-      <h1 class="ms-heading">Tell us about your business</h1>
-      <p class="ms-subhead">You'll connect with owners like you — same industry, same city, same stage.</p>
+      <p class="ms-progress-label">Step 1 of 2 — Your role</p>
+      <h1 class="ms-heading" id="step1-heading">How will you use MainStreet?</h1>
+      <p class="ms-subhead" id="step1-subhead">Start with one question so we can put you in the right part of the community.</p>
+
+      <div class="ms-field">
+        <p class="ms-section-label">Are you a business owner?</p>
+        <div class="ms-account-grid">
+          <button class="ms-account-card" type="button" data-account-card="business_owner" onclick="selectAccountType('business_owner')">
+            <span class="ms-account-kicker">Yes</span>
+            <span class="ms-account-title">Most of my customers are the general public</span>
+            <span class="ms-account-desc">Storefront businesses that belong in Local Circle and Walk Down MainStreet.</span>
+          </button>
+          <button class="ms-account-card" type="button" data-account-card="growth_partner" onclick="selectAccountType('growth_partner')">
+            <span class="ms-account-kicker">Yes</span>
+            <span class="ms-account-title">Most of my customers are other businesses</span>
+            <span class="ms-account-desc">Business-service providers listed as Growth Partners.</span>
+          </button>
+          <button class="ms-account-card" type="button" data-account-card="mainstreet_user" onclick="selectAccountType('mainstreet_user')">
+            <span class="ms-account-kicker">No</span>
+            <span class="ms-account-title">I am here to walk MainStreet</span>
+            <span class="ms-account-desc">Browse storefronts, discover local businesses, and shop the street.</span>
+          </button>
+        </div>
+        <span class="ms-error" id="err-accountType">Please choose how you will use MainStreet</span>
+      </div>
 
       <div class="ms-field">
         <label class="ms-label" for="fullname">Your full name</label>
         <input class="ms-input" type="text" id="fullname" placeholder="Jane Smith" />
         <span class="ms-error" id="err-fullname">Please enter your name</span>
-      </div>
-
-      <div class="ms-field">
-        <label class="ms-label" for="bizname">Business name</label>
-        <input class="ms-input" type="text" id="bizname" placeholder="Smith's Bakery" />
-        <span class="ms-error" id="err-bizname">Please enter your business name</span>
-      </div>
-
-      <div class="ms-field">
-        <label class="ms-label" for="biztype">Type of business</label>
-        <div class="ms-select-wrap">
-          <select class="ms-select" id="biztype">
-            <option value="">Select your industry...</option>
-            <option>Restaurant</option>
-            <option>Salon / Beauty</option>
-            <option>Retail</option>
-            <option>Contractor / Trades</option>
-            <option>Gym / Fitness</option>
-            <option>Marketing / Agency</option>
-            <option>Consultant</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <span class="ms-error" id="err-biztype">Please select your business type</span>
       </div>
 
       <div class="ms-row">
@@ -461,40 +513,69 @@
         </div>
       </div>
 
-      <div class="ms-row">
+      <div id="business-fields">
         <div class="ms-field">
-          <label class="ms-label" for="employees">Team size</label>
-          <div class="ms-select-wrap">
-            <select class="ms-select" id="employees">
-              <option value="">Select...</option>
-              <option>Just me</option>
-              <option>2–5</option>
-              <option>6–10</option>
-              <option>11–20</option>
-            </select>
-          </div>
-          <span class="ms-error" id="err-employees">Required</span>
+          <label class="ms-label" for="bizname">Business name</label>
+          <input class="ms-input" type="text" id="bizname" placeholder="Smith's Bakery" />
+          <span class="ms-error" id="err-bizname">Please enter your business name</span>
         </div>
-        <div class="ms-field">
-          <label class="ms-label" for="years">Years in business</label>
-          <div class="ms-select-wrap">
-            <select class="ms-select" id="years">
-              <option value="">Select...</option>
-              <option>Less than 1 year</option>
-              <option>1–3 years</option>
-              <option>3–5 years</option>
-              <option>5+ years</option>
-            </select>
-          </div>
-          <span class="ms-error" id="err-years">Required</span>
-        </div>
-      </div>
 
-      <div class="ms-field">
-        <label class="ms-label" for="bio">One-line bio</label>
-        <textarea class="ms-textarea" id="bio" placeholder="We're a family-run bakery specialising in sourdough and custom cakes..." maxlength="120" rows="2"></textarea>
-        <div class="ms-char-count"><span id="bio-count">0</span> / 120</div>
-        <span class="ms-error" id="err-bio">Please write a short bio</span>
+        <div class="ms-field">
+          <label class="ms-label" for="biztype">Type of business</label>
+          <div class="ms-select-wrap">
+            <select class="ms-select" id="biztype">
+              <option value="">Select your industry...</option>
+              <option>Restaurant</option>
+              <option>Salon / Beauty</option>
+              <option>Retail</option>
+              <option>Contractor / Trades</option>
+              <option>Gym / Fitness</option>
+              <option>Accountant / CPA</option>
+              <option>Marketing / Agency</option>
+              <option>Consultant</option>
+              <option>Business Lawyer</option>
+              <option>Insurance Broker</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <span class="ms-error" id="err-biztype">Please select your business type</span>
+        </div>
+
+        <div class="ms-row">
+          <div class="ms-field">
+            <label class="ms-label" for="employees">Team size</label>
+            <div class="ms-select-wrap">
+              <select class="ms-select" id="employees">
+                <option value="">Select...</option>
+                <option>Just me</option>
+                <option>2–5</option>
+                <option>6–10</option>
+                <option>11–20</option>
+              </select>
+            </div>
+            <span class="ms-error" id="err-employees">Required</span>
+          </div>
+          <div class="ms-field">
+            <label class="ms-label" for="years">Years in business</label>
+            <div class="ms-select-wrap">
+              <select class="ms-select" id="years">
+                <option value="">Select...</option>
+                <option>Less than 1 year</option>
+                <option>1–3 years</option>
+                <option>3–5 years</option>
+                <option>5+ years</option>
+              </select>
+            </div>
+            <span class="ms-error" id="err-years">Required</span>
+          </div>
+        </div>
+
+        <div class="ms-field">
+          <label class="ms-label" for="bio">One-line bio</label>
+          <textarea class="ms-textarea" id="bio" placeholder="We're a family-run bakery specialising in sourdough and custom cakes..." maxlength="120" rows="2"></textarea>
+          <div class="ms-char-count"><span id="bio-count">0</span> / 120</div>
+          <span class="ms-error" id="err-bio">Please write a short bio</span>
+        </div>
       </div>
 
       <button class="ms-btn ms-btn-amber" onclick="goStep2()">Continue →</button>
@@ -539,7 +620,7 @@
       <hr class="ms-divider" />
 
       <p class="ms-section-label">What you're joining</p>
-      <div class="ms-perks">
+      <div class="ms-perks" id="perks-list">
         <div class="ms-perk">
           <div class="ms-perk-icon">🏘️</div>
           <div class="ms-perk-text">Your local circle of nearby owners</div>
@@ -568,7 +649,7 @@
         <div class="ms-welcome-business" id="welcome-bizname">Smith's Bakery</div>
         <p style="font-size:14px; color:#8A7B6B; margin-bottom:0.25rem;">📍 <span id="welcome-location">Nashville, TN</span></p>
         <p style="font-size:14px; color:#8A7B6B; margin-bottom:2rem;">🏷️ <span id="welcome-type">Restaurant</span> &nbsp;·&nbsp; <span id="welcome-employees">2–5 employees</span></p>
-        <button class="ms-btn ms-btn-amber" onclick="goFeed()" style="max-width:300px; margin:0 auto; display:block;">Go to My Feed →</button>
+        <button class="ms-btn ms-btn-amber" id="welcome-action" onclick="goFeed()" style="max-width:300px; margin:0 auto; display:block;">Go to My Feed →</button>
         <p style="font-size:12px; color:#A0917F; margin-top:1.5rem;">Your profile is saved. You can update it anytime from settings.</p>
       </div>
     </div>
@@ -581,6 +662,67 @@
     document.getElementById('bio-count').textContent = bio.value.length;
   });
 
+  let accountType = '';
+
+  const ACCOUNT_COPY = {
+    business_owner: {
+      label: 'Business Owner',
+      audience: 'general_public',
+      heading: 'Tell us about your storefront business',
+      subhead: 'You will appear in Local Circle and can build a storefront for Walk Down MainStreet.'
+    },
+    growth_partner: {
+      label: 'Growth Partner',
+      audience: 'businesses',
+      heading: 'Tell us about your Growth Partner business',
+      subhead: 'You will appear in Growth Partners and can connect with business owners.'
+    },
+    mainstreet_user: {
+      label: 'MainStreet User',
+      audience: 'shopper',
+      heading: 'Set up your MainStreet visitor profile',
+      subhead: 'You will be able to Walk Down MainStreet and browse local storefronts.'
+    }
+  };
+
+  function selectAccountType(type) {
+    accountType = type;
+    document.querySelectorAll('.ms-account-card').forEach(card => {
+      card.classList.toggle('selected', card.dataset.accountCard === type);
+    });
+    showErr('accountType', false);
+
+    const copy = ACCOUNT_COPY[type];
+    document.getElementById('step1-heading').textContent = copy.heading;
+    document.getElementById('step1-subhead').textContent = copy.subhead;
+
+    const isUser = type === 'mainstreet_user';
+    document.getElementById('business-fields').style.display = isUser ? 'none' : 'block';
+    ['bizname','biztype','employees','years','bio'].forEach(id => showErr(id, false));
+    renderPerks();
+  }
+
+  function renderPerks() {
+    const perks = accountType === 'mainstreet_user'
+      ? [
+          ['🏪', 'Walk Down MainStreet and browse storefront windows'],
+          ['🛍️', 'Visit stores and see what each business offers'],
+          ['📍', 'Discover local businesses near your community']
+        ]
+      : [
+          ['🏪', 'Walk Down MainStreet storefronts'],
+          ['🏘️', accountType === 'growth_partner' ? 'Growth Partners directory placement' : 'Your local circle of nearby owners'],
+          ['💬', 'Feed, messages, saved posts, and owner-to-owner help']
+        ];
+
+    document.getElementById('perks-list').innerHTML = perks.map(perk => `
+      <div class="ms-perk">
+        <div class="ms-perk-icon">${perk[0]}</div>
+        <div class="ms-perk-text">${perk[1]}</div>
+      </div>
+    `).join('');
+  }
+
   function showErr(id, show) {
     const el = document.getElementById('err-' + id);
     if (el) el.style.display = show ? 'block' : 'none';
@@ -592,14 +734,17 @@
 
   function goStep2() {
     let ok = true;
+    if (!accountType) { showErr('accountType', true); ok = false; } else showErr('accountType', false);
     if (!val('fullname')) { showErr('fullname', true); ok = false; } else showErr('fullname', false);
-    if (!val('bizname')) { showErr('bizname', true); ok = false; } else showErr('bizname', false);
-    if (!val('biztype')) { showErr('biztype', true); ok = false; } else showErr('biztype', false);
     if (!val('city')) { showErr('city', true); ok = false; } else showErr('city', false);
     if (!val('state')) { showErr('state', true); ok = false; } else showErr('state', false);
-    if (!val('employees')) { showErr('employees', true); ok = false; } else showErr('employees', false);
-    if (!val('years')) { showErr('years', true); ok = false; } else showErr('years', false);
-    if (!val('bio')) { showErr('bio', true); ok = false; } else showErr('bio', false);
+    if (accountType !== 'mainstreet_user') {
+      if (!val('bizname')) { showErr('bizname', true); ok = false; } else showErr('bizname', false);
+      if (!val('biztype')) { showErr('biztype', true); ok = false; } else showErr('biztype', false);
+      if (!val('employees')) { showErr('employees', true); ok = false; } else showErr('employees', false);
+      if (!val('years')) { showErr('years', true); ok = false; } else showErr('years', false);
+      if (!val('bio')) { showErr('bio', true); ok = false; } else showErr('bio', false);
+    }
     if (!ok) return;
 
     document.getElementById('step1').classList.remove('visible');
@@ -646,23 +791,32 @@
     if (pw !== pw2) { showErr('password2', true); ok = false; } else showErr('password2', false);
     if (!ok) return;
 
+    const copy = ACCOUNT_COPY[accountType] || ACCOUNT_COPY.mainstreet_user;
+    const isUser = accountType === 'mainstreet_user';
     const data = {
+      accountType: accountType,
+      accountLabel: copy.label,
+      customerAudience: copy.audience,
+      accessLevel: isUser ? 'walk_only' : 'full',
+      listingSection: accountType === 'growth_partner' ? 'growth_partners' : (accountType === 'business_owner' ? 'local_circle' : 'walk_mainstreet'),
+      hasStorefront: accountType === 'business_owner',
       fullname: val('fullname'),
-      bizname: val('bizname'),
-      biztype: val('biztype'),
+      bizname: isUser ? val('fullname') : val('bizname'),
+      biztype: isUser ? 'MainStreet User' : val('biztype'),
       city: val('city'),
       state: val('state'),
-      employees: val('employees'),
-      years: val('years'),
-      bio: val('bio'),
+      employees: isUser ? '' : val('employees'),
+      years: isUser ? '' : val('years'),
+      bio: isUser ? 'MainStreet shopper discovering local storefronts.' : val('bio'),
       email: email
     };
     localStorage.setItem('ms_user', JSON.stringify(data));
 
-    document.getElementById('welcome-bizname').textContent = data.bizname;
+    document.getElementById('welcome-bizname').textContent = isUser ? data.fullname : data.bizname;
     document.getElementById('welcome-location').textContent = data.city + ', ' + data.state;
-    document.getElementById('welcome-type').textContent = data.biztype;
-    document.getElementById('welcome-employees').textContent = data.employees + ' employees';
+    document.getElementById('welcome-type').textContent = data.accountLabel;
+    document.getElementById('welcome-employees').textContent = isUser ? 'Walk Down MainStreet access' : data.employees + ' employees';
+    document.getElementById('welcome-action').textContent = isUser ? 'Walk Down MainStreet →' : 'Go to My Feed →';
 
     document.getElementById('step2').classList.remove('visible');
     document.getElementById('step3').classList.add('visible');
@@ -671,6 +825,13 @@
   }
 
   function goFeed() {
-    window.location.href = 'mainstreet_feed.html';
+    try {
+      const data = JSON.parse(localStorage.getItem('ms_user') || '{}');
+      window.location.href = data.accountType === 'mainstreet_user' ? 'walk_mainstreet.html' : 'mainstreet_feed.html';
+    } catch(e) {
+      window.location.href = 'mainstreet_feed.html';
+    }
   }
+
+  renderPerks();
 </script>

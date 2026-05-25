@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Walk Down MainStreet</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',Arial,sans-serif;background:#F7F3EC;color:#2C2416;min-height:100vh}
+.ms-nav{background:#1C2B3A;padding:0.75rem 1.5rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:100}
+.ms-logo{display:flex;align-items:center;gap:8px;flex-shrink:0;text-decoration:none}
+.ms-logo-mark{width:30px;height:30px;background:#D4842A;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-weight:600;color:#fff;font-size:15px}
+.ms-logo-text{font-family:'Lora',serif;font-weight:600;color:#F7F3EC;font-size:17px}
+.ms-nav-links{display:flex;gap:0.25rem;margin-left:1rem;overflow-x:auto}
+.ms-nav-pill{padding:0.4rem 0.9rem;border-radius:20px;font-size:13px;color:rgba(247,243,236,0.7);text-decoration:none;white-space:nowrap}
+.ms-nav-pill:hover,.ms-nav-pill.active{color:#F7F3EC;background:rgba(212,132,42,0.25)}
+.ms-avatar-mini{width:32px;height:32px;background:#D4842A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;color:#fff;font-size:13px;margin-left:auto;text-decoration:none}
+
+.walk-wrap{max-width:1180px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.walk-header{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.25rem}
+.walk-title{font-family:'Lora',serif;font-size:32px;color:#1C2B3A;line-height:1.15;margin-bottom:0.35rem}
+.walk-sub{color:#6B5E50;font-size:15px;line-height:1.6;max-width:680px}
+.street-filter{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.filter-btn{border:1.5px solid #D9D1C4;background:#fff;border-radius:20px;padding:0.45rem 0.95rem;font-family:'DM Sans',sans-serif;color:#4A3B2C;font-size:13px;cursor:pointer}
+.filter-btn.active,.filter-btn:hover{background:#1C2B3A;color:#F7F3EC;border-color:#1C2B3A}
+.street-layout{display:grid;grid-template-columns:1fr 340px;gap:1.25rem;align-items:start}
+.store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.storefront{background:#fff;border:1px solid #E8E0D4;border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color 0.2s,transform 0.2s}
+.storefront:hover,.storefront.active{border-color:#D4842A;transform:translateY(-2px)}
+.store-awning{height:38px;background:repeating-linear-gradient(90deg,var(--accent),var(--accent) 32px,#fff 32px,#fff 64px);border-bottom:1px solid #E8E0D4}
+.store-window{height:210px;background:#EAF2F6;position:relative;overflow:hidden}
+.store-photo{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.04) contrast(1.02)}
+.store-window::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,43,58,0.04) 0%,rgba(28,43,58,0.24) 100%);pointer-events:none}
+.window-signs{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:0.6rem;padding:0.85rem;z-index:2}
+.window-pane{border:1px solid rgba(255,255,255,0.72);border-radius:9px;background:rgba(255,255,255,0.86);box-shadow:0 8px 24px rgba(28,43,58,0.16);color:#1C2B3A;font-size:12px;font-weight:700;line-height:1.25;padding:0.5rem 0.65rem;max-width:46%;backdrop-filter:blur(3px)}
+.store-door{position:absolute;right:12px;top:12px;background:rgba(28,43,58,0.82);color:#F7F3EC;border:1px solid rgba(255,255,255,0.45);border-radius:999px;padding:0.35rem 0.65rem;font-size:11px;font-weight:700;z-index:2}
+.store-info{padding:1rem}
+.store-name{font-family:'Lora',serif;font-size:18px;color:#1C2B3A;margin-bottom:0.2rem}
+.store-meta{font-size:12px;color:#8A7B6B;margin-bottom:0.65rem}
+.store-tease{font-size:13px;color:#4A3B2C;line-height:1.55}
+.detail-panel{background:#fff;border:1px solid #E8E0D4;border-radius:12px;padding:1.25rem;position:sticky;top:72px}
+.detail-kicker{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#D4842A;margin-bottom:0.4rem}
+.detail-name{font-family:'Lora',serif;font-size:24px;color:#1C2B3A;margin-bottom:0.3rem}
+.detail-meta{font-size:13px;color:#8A7B6B;margin-bottom:1rem}
+.detail-image{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:1rem;border:1px solid #E8E0D4}
+.detail-copy{font-size:14px;line-height:1.7;color:#3A3024;margin-bottom:1rem}
+.offer-list{display:grid;gap:0.6rem;margin:0.75rem 0 1.25rem}
+.offer{border:1px solid #EDE7DE;background:#FDFBF7;border-radius:10px;padding:0.8rem}
+.offer-title{font-size:13px;font-weight:600;color:#1C2B3A;margin-bottom:0.15rem}
+.offer-desc{font-size:12px;color:#6B5E50;line-height:1.45}
+.detail-actions{display:flex;gap:0.6rem;flex-wrap:wrap}
+.btn{border:none;border-radius:20px;padding:0.55rem 1rem;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn-primary{background:#D4842A;color:#fff}
+.btn-secondary{background:#F7F3EC;color:#1C2B3A;border:1.5px solid #D9D1C4}
+
+@media(max-width:900px){
+  .street-layout{grid-template-columns:1fr}
+  .detail-panel{position:static}
+}
+@media(max-width:640px){
+  .ms-nav{align-items:flex-start;flex-wrap:wrap}
+  .ms-nav-links{order:3;width:100%;margin-left:0}
+  .walk-header{display:block}
+  .store-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav class="ms-nav">
+  <a class="ms-logo" href="index.html">
+    <div class="ms-logo-mark">M</div>
+    <span class="ms-logo-text">MainStreet</span>
+  </a>
+  <div class="ms-nav-links" id="nav-links">
+    <a class="ms-nav-pill active" href="walk_mainstreet.html" data-roles="all">Walk Down MainStreet</a>
+    <a class="ms-nav-pill" href="mainstreet_feed.html" data-roles="business_owner,growth_partner">Feed</a>
+    <a class="ms-nav-pill" href="mainstreet_circle.html" data-roles="business_owner,growth_partner">Local Circle</a>
+    <a class="ms-nav-pill" href="Mainstreet_Recomendation.html" data-roles="business_owner,growth_partner">Growth Partners</a>
+    <a class="ms-nav-pill" href="Mainstreet_messaging Page.html" data-roles="business_owner,growth_partner">Messages</a>
+  </div>
+  <a class="ms-avatar-mini" id="mini-avatar" href="profile.html?profile=me">?</a>
+</nav>
+
+<main class="walk-wrap">
+  <div class="walk-header">
+    <div>
+      <h1 class="walk-title">Walk Down MainStreet</h1>
+      <p class="walk-sub">A virtual stroll past local storefront windows. Peek in, see what catches your eye, then step inside to learn what each business has to offer.</p>
+    </div>
+  </div>
+
+  <div class="street-filter" id="street-filter"></div>
+
+  <div class="street-layout">
+    <section class="store-grid" id="store-grid" aria-label="Storefronts"></section>
+    <aside class="detail-panel" id="store-detail"></aside>
+  </div>
+</main>
+
+<script>
+const STORES = [
+  {
+    slug:'maria-lopez', owner:'Maria Lopez', name:"Lola's Kitchen", category:'Restaurant', location:'Nashville, TN', accent:'#3B6D11',
+    image:'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80',
+    window:['Family taco night','Catering trays'], tease:'Fresh weekly menus, family recipes, and weekend cooking classes.',
+    story:'Lola\'s Kitchen is a family-run restaurant built around warm service, seasonal weekly menus, and catering that feels homemade.',
+    offers:[['This week','Birria taco box, street corn, and agua fresca bundles.'],['Events','Office lunches, family parties, and weekend catering.'],['Classes','Saturday cooking classes for small groups.']]
+  },
+  {
+    slug:'sarah-chen', owner:'Sarah Chen', name:'Bloom Studio', category:'Salon / Beauty', location:'Nashville, TN', accent:'#854F0B',
+    image:'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80',
+    window:['Bridal glow-ups','Color refresh'], tease:'Boutique salon windows full of color, bridal style, and self-care.',
+    story:'Bloom Studio is a boutique salon focused on color, bridal styling, and helping clients feel like themselves, just brighter.',
+    offers:[['Featured','Gloss and trim package for returning clients.'],['Bridal','Trial styling, event hair, and bridal party bookings.'],['Retail','Color-safe care kits curated by the stylists.']]
+  },
+  {
+    slug:'priya-joshi', owner:'Priya Joshi', name:'FitLife Studio', category:'Gym / Fitness', location:'Franklin, TN', accent:'#1C2B3A',
+    image:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=80',
+    window:['Small group training','First class free'], tease:'Small classes, real coaching, and a studio that knows your name.',
+    story:'FitLife Studio offers small-group training with coaching that feels personal, not anonymous.',
+    offers:[['Starter pass','First class free for new neighbors.'],['Membership','Small-group strength and mobility training.'],['Corporate','Wellness sessions for local teams.']]
+  },
+  {
+    slug:'ray-kim', owner:'Ray Kim', name:"Ray's Auto Shop", category:'Auto / Trades', location:'Nashville, TN', accent:'#185FA5',
+    image:'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=900&q=80',
+    window:['Fleet tune-ups','Honest diagnostics'], tease:'A neighborhood shop for maintenance, inspections, and fleet work.',
+    story:'Ray\'s Auto Shop is a second-generation repair shop known for clear pricing and careful fleet maintenance.',
+    offers:[['Popular','Pre-trip inspection and oil service bundle.'],['Fleet','Maintenance plans for small business vehicles.'],['Diagnostics','Straight answers before expensive repairs.']]
+  },
+  {
+    slug:'ben-torres', owner:'Ben Torres', name:'Torres & Sons Plumbing', category:'Home Services', location:'Nashville, TN', accent:'#A32D2D',
+    image:'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=80',
+    window:['Fast leak repair','Commercial service'], tease:'Licensed plumbing help for homes, shops, and light commercial work.',
+    story:'Torres & Sons Plumbing is a third-generation plumbing business serving homeowners and local properties.',
+    offers:[['Today','Leak checks and fixture repair appointments.'],['Commercial','Light commercial plumbing for shops and offices.'],['Emergency','Priority response for active leaks.']]
+  },
+  {
+    slug:'ava-brooks', owner:'Ava Brooks', name:'Main & Vine Market', category:'Retail', location:'Nashville, TN', accent:'#D4842A',
+    image:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80',
+    window:['Local gifts','Weekend tasting'], tease:'A bright market window stacked with local goods and small-batch finds.',
+    story:'Main & Vine Market curates local gifts, pantry goods, and weekend tasting events for neighbors and visitors.',
+    offers:[['Window pick','Local honey, candles, and handmade cards.'],['Events','Saturday tasting table with local makers.'],['Gift boxes','Custom local gift boxes for teams and clients.']]
+  }
+];
+
+function getUser() {
+  try { return JSON.parse(localStorage.getItem('ms_user') || '{}'); }
+  catch(e) { return {}; }
+}
+
+function getStores() {
+  const user = getUser();
+  if (user.accountType === 'business_owner') {
+    return [{
+      slug:'me', owner:user.fullname || 'You', name:user.bizname || 'Your Storefront', category:user.biztype || 'Local Business',
+      location:user.city && user.state ? `${user.city}, ${user.state}` : 'Your community', accent:'#D4842A',
+      image:'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80',
+      window:['New on MainStreet','Come inside'], tease:user.bio || 'Your storefront preview will invite MainStreet users to step inside.',
+      story:user.bio || 'This is your storefront page. In the full app, you would add products, services, photos, hours, and special offers.',
+      offers:[['Featured','Add your best offer here.'],['Hours','Add store hours and pickup details.'],['Why visit','Tell shoppers what makes your store worth the stop.']]
+    }, ...STORES];
+  }
+  return STORES;
+}
+
+let activeCategory = 'All';
+let activeStore = null;
+
+function applyAccess() {
+  const user = getUser();
+  const accountType = user.accountType || '';
+  document.querySelectorAll('[data-roles]').forEach(link => {
+    const roles = link.dataset.roles;
+    link.style.display = roles === 'all' || !accountType || roles.split(',').includes(accountType) ? '' : 'none';
+  });
+  document.getElementById('mini-avatar').textContent = (user.fullname || user.bizname || '?').split(' ').filter(Boolean).slice(0,2).map(part=>part[0]).join('').toUpperCase() || '?';
+}
+
+function renderFilters() {
+  const cats = ['All', ...new Set(getStores().map(store => store.category))];
+  document.getElementById('street-filter').innerHTML = cats.map(cat =>
+    `<button class="filter-btn${cat === activeCategory ? ' active' : ''}" onclick="setCategory('${cat}')">${cat}</button>`
+  ).join('');
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  activeStore = null;
+  renderFilters();
+  renderStores();
+}
+
+function renderStores() {
+  const stores = getStores().filter(store => activeCategory === 'All' || store.category === activeCategory);
+  const selected = activeStore || getInitialStore(stores);
+  activeStore = selected;
+  document.getElementById('store-grid').innerHTML = stores.map(store => `
+    <article class="storefront${store.slug === selected.slug ? ' active' : ''}" onclick="selectStore('${store.slug}')">
+      <div class="store-awning" style="--accent:${store.accent}"></div>
+      <div class="store-window">
+        <img class="store-photo" src="${store.image}" alt="${store.name} storefront preview" loading="lazy" />
+        <div class="store-door">Open</div>
+        <div class="window-signs">
+          <div class="window-pane">${store.window[0]}</div>
+          <div class="window-pane">${store.window[1]}</div>
+        </div>
+      </div>
+      <div class="store-info">
+        <div class="store-name">${store.name}</div>
+        <div class="store-meta">${store.category} · ${store.location}</div>
+        <p class="store-tease">${store.tease}</p>
+      </div>
+    </article>
+  `).join('');
+  renderDetail(selected);
+}
+
+function getInitialStore(stores) {
+  const params = new URLSearchParams(window.location.search);
+  const requested = params.get('store');
+  return stores.find(store => store.slug === requested) || stores[0];
+}
+
+function selectStore(slug) {
+  activeStore = getStores().find(store => store.slug === slug) || getStores()[0];
+  history.replaceState(null, '', `?store=${slug}`);
+  renderStores();
+}
+
+function renderDetail(store) {
+  document.getElementById('store-detail').innerHTML = `
+    <div class="detail-kicker">Now entering</div>
+    <h2 class="detail-name">${store.name}</h2>
+    <div class="detail-meta">${store.category} · ${store.location}</div>
+    <img class="detail-image" src="${store.image}" alt="${store.name} preview" />
+    <p class="detail-copy">${store.story}</p>
+    <div class="offer-list">
+      ${store.offers.map(offer => `
+        <div class="offer">
+          <div class="offer-title">${offer[0]}</div>
+          <div class="offer-desc">${offer[1]}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="detail-actions">
+      <a class="btn btn-primary" href="profile.html?person=${store.slug}">View Owner</a>
+      <button class="btn btn-secondary" onclick="alert('In the full app this would open the store details, products, hours, and checkout/contact options.')">Step Inside</button>
+    </div>
+  `;
+}
+
+applyAccess();
+renderFilters();
+renderStores();
+</script>
+</body>
+</html>
